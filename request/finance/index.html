@@ -35,7 +35,7 @@
   .warn-box p{margin:0;color:var(--warn-ink);font-size:15px}
 
   /* Section 3 — course (tabs) */
-  .course{padding:56px 0 80px}
+  .course{padding:56px 0 48px}
   .course-head{margin-bottom:22px}
   .course-head h2{font-family:Fraunces,Georgia,serif;font-size:30px;margin:0}
   .course-head small{color:var(--muted)}
@@ -86,6 +86,19 @@
   @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:380px;margin:8px auto 0}}
   footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
   @media(max-width:560px){.panel{padding:16px}.tab{padding:10px 12px 9px;font-size:13px}.tab[aria-selected="true"]{padding-top:12px}}
+
+  /* Section 4 — post test */
+  .posttest{padding:0 0 80px}
+  .pt-card{background:linear-gradient(135deg,#08423e 0%,#0b5d57 55%,#13897f 100%);color:#fff;border-radius:16px;padding:32px 28px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;box-shadow:0 10px 30px rgba(11,93,87,.18)}
+  .pt-card .eyebrow{margin-bottom:6px}
+  .pt-card h2{font-family:Fraunces,Georgia,serif;font-size:28px;margin:0 0 10px}
+  .pt-card p{margin:0 0 14px;opacity:.95;font-size:15.5px;max-width:560px}
+  .pt-info{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .pt-info li{background:rgba(255,255,255,.14);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+  .pt-btn{display:inline-block;background:#fff;color:var(--brand);font-weight:700;font-size:16px;text-decoration:none;padding:14px 28px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+  .pt-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.25)}
+  .pt-btn:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+  @media(max-width:700px){.pt-card{grid-template-columns:1fr;padding:24px 20px}.pt-btn{text-align:center;width:100%}}
 </style>
 </head>
 <body>
@@ -191,6 +204,25 @@
     </section>
   </div>
 </main>
+
+<!-- SECTION 4 : POST TEST -->
+<section class="posttest" aria-label="Post test">
+  <div class="wrap">
+    <div class="pt-card">
+      <div>
+        <div class="eyebrow">Evaluasi Akhir</div>
+        <h2>Post Test</h2>
+        <p>Seluruh pegawai <b>wajib mengikuti post test</b> setelah menyelesaikan materi video, untuk mengukur pemahaman Anda terhadap materi Finance for Non Finance.</p>
+        <ul class="pt-info">
+          <li>📝 20 soal pilihan ganda</li>
+          <li>🎯 Nilai harus &gt; 70</li>
+          <li>🏅 Sertifikat bagi yang lulus</li>
+        </ul>
+      </div>
+      <a class="pt-btn" href="post-test.html">Klik Post Test →</a>
+    </div>
+  </div>
+</section>
 
 <footer><div class="wrap">© Finance for Non Finance — Materi internal, tidak untuk disebarluaskan.</div></footer>
 
