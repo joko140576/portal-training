@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Test E-Learning Finance For Non Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root{
+      --navy:#0A1530; --navy-2:#122352; --navy-3:#1B3270;
+      --gold:#C9A24B; --gold-light:#EBD59A; --gold-deep:#9A7627;
+      --bg:#F6F4EE; --ink:#0F1A33; --muted:#5C6682;
+      --danger:#B3322F; --success:#2F7D5B;
+      --line:#E3DFD2;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'IBM Plex Sans',Arial,sans-serif;background:var(--bg);color:var(--ink);
+      background-image:radial-gradient(circle at 12% 0%,rgba(201,162,75,.10),transparent 38%),radial-gradient(circle at 100% 30%,rgba(27,50,112,.07),transparent 40%);
+      background-attachment:fixed;}
+    .wrap{max-width:840px;margin:0 auto;padding:0 0 60px;}
+
+    .headline{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 10%,rgba(201,162,75,.28) 0,transparent 42%),radial-gradient(circle at 0% 100%,rgba(59,100,200,.30) 0,transparent 50%),linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);color:#fff;padding:60px 24px 72px;text-align:center;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--gold-deep),var(--gold-light),var(--gold-deep)) 1;}
+    .headline::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,#000,transparent 90%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 90%);}
+    .headline > *{position:relative;}
+    .headline .badge{display:inline-block;padding:6px 20px;border:1px solid var(--gold);border-radius:999px;font-size:12px;font-family:'IBM Plex Mono',monospace;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-light);background:rgba(201,162,75,.10);margin-bottom:20px;}
+    .headline h1{font-family:'Playfair Display',Georgia,serif;font-size:36px;margin:0 0 14px;line-height:1.25;font-weight:700;letter-spacing:.3px;}
+    .headline h1 span{background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+    .headline p{font-size:15px;opacity:.86;max-width:540px;margin:0 auto;line-height:1.65;}
+
+    .card{background:#fff;margin:-36px 20px 24px;border-radius:16px;box-shadow:0 18px 44px rgba(10,21,48,.14),0 2px 6px rgba(10,21,48,.06);padding:30px 26px;position:relative;z-index:2;border-top:3px solid var(--gold);}
+    .card h2{font-family:'Playfair Display',Georgia,serif;font-size:21px;margin:0 0 4px;color:var(--navy);}
+    .card .sub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.55;}
+    .step-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--navy);background:linear-gradient(135deg,var(--gold-light),var(--gold));padding:4px 12px;border-radius:6px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;}
+
+    label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--navy-2);}
+    input[type=text],select{width:100%;padding:12px 13px;border:1px solid #D9D6C9;border-radius:9px;font-size:14px;background:#FBFAF6;color:var(--ink);transition:.15s;}
+    input[type=text]:focus,select:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(201,162,75,.22);}
+
+    .btn{display:inline-block;border:none;cursor:pointer;padding:13px 28px;border-radius:9px;font-size:15px;font-weight:700;letter-spacing:.4px;transition:.18s;}
+    .btn-primary{background:linear-gradient(135deg,var(--navy-2),var(--navy));color:#fff;width:100%;margin-top:22px;box-shadow:0 8px 18px rgba(10,21,48,.25);border:1px solid rgba(201,162,75,.45);}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(10,21,48,.32);border-color:var(--gold);}
+    .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));color:var(--navy);box-shadow:0 8px 18px rgba(154,118,39,.35);}
+    .btn-gold:hover{transform:translateY(-1px);}
+    .btn-outline{background:transparent;border:1px solid #CFCBBB;color:var(--navy-2);}
+    .btn-outline:hover{border-color:var(--gold);color:var(--navy);}
+    .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+    #quizArea{display:none;}
+    .progress-bar{height:8px;background:#ECE9DD;border-radius:99px;overflow:hidden;margin-bottom:18px;}
+    .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-light));width:0%;transition:width .25s ease;}
+    .q-counter{font-size:13px;color:var(--muted);margin-bottom:8px;font-family:'IBM Plex Mono',monospace;}
+    .q-text{font-family:'Archivo',sans-serif;font-size:17px;font-weight:700;margin-bottom:16px;color:var(--navy);white-space:pre-line;line-height:1.5;}
+    .option{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;margin-bottom:10px;cursor:pointer;font-size:14px;transition:.15s;background:#fff;}
+    .option:hover{border-color:var(--gold);background:#FCFAF2;transform:translateX(2px);}
+    .option.selected{border-color:var(--navy-2);background:linear-gradient(135deg,#EEF2FB,#F8F3E3);font-weight:600;box-shadow:inset 3px 0 0 var(--gold);}
+    .option .letter{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#EFEBDC;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--navy);font-family:'IBM Plex Mono',monospace;}
+    .option.selected .letter{background:linear-gradient(135deg,var(--navy-3),var(--navy));color:var(--gold-light);}
+    .quiz-nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px;}
+    .quiz-nav .btn{margin-top:0;}
+    .quiz-nav #btnPrev{width:auto;}
+    .quiz-nav #btnNext{width:auto;flex:1;max-width:260px;}
+
+    .loader{text-align:center;padding:30px 0;color:var(--muted);font-size:14px;line-height:1.6;}
+    .loader .err{color:var(--danger);font-weight:600;}
+    .loader small{color:#8C93A8;display:block;margin-top:6px;}
+    .loader .btn{margin-top:14px;padding:10px 22px;font-size:14px;}
+    .spinner{width:36px;height:36px;margin:0 auto 12px;border:4px solid #ECE9DD;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    .overlay{display:none;position:fixed;inset:0;background:rgba(8,14,32,.62);backdrop-filter:blur(3px);align-items:center;justify-content:center;z-index:50;padding:16px;}
+    .modal{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:30px 26px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35);border-top:3px solid var(--gold);}
+    .modal .icon{width:58px;height:58px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;}
+    .modal.fail .icon{background:var(--danger);}
+    .modal h3{margin:0 0 10px;font-size:20px;color:var(--navy);font-family:'Playfair Display',Georgia,serif;}
+    .modal p{font-size:14px;color:var(--muted);line-height:1.55;margin-bottom:6px;}
+    .modal .score-fail{font-size:36px;font-weight:800;color:var(--danger);margin:10px 0;}
+
+    #certSection{display:none;}
+    .cert-actions{display:flex;gap:10px;justify-content:center;margin:18px 0 30px;flex-wrap:wrap;}
+    .cert-outer{background:#fff;padding:14px;border-radius:12px;box-shadow:0 14px 36px rgba(10,21,48,.18);}
+    .certificate{position:relative;width:100%;aspect-ratio:1.414/1;background:radial-gradient(circle at top left,#F7EFD8 0,transparent 42%),radial-gradient(circle at bottom right,#F7EFD8 0,transparent 42%),#FFFDF6;border:10px solid var(--navy);outline:3px solid var(--gold);outline-offset:-18px;padding:36px 30px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:'Archivo',sans-serif;color:var(--navy);}
+    .certificate .co{font-size:12px;letter-spacing:3px;color:var(--gold-deep);margin-bottom:6px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;}
+    .certificate .title{font-family:'Playfair Display',Georgia,serif;font-size:27px;font-weight:800;letter-spacing:1px;margin:4px 0 2px;color:var(--navy);}
+    .certificate .title small{display:block;font-size:12.5px;font-weight:500;letter-spacing:2.5px;color:var(--gold-deep);margin-top:6px;font-family:'IBM Plex Mono',monospace;}
+    .certificate .given-to{font-size:12px;letter-spacing:2px;color:#7A819A;margin-top:22px;font-family:'IBM Plex Mono',monospace;}
+    .certificate .name{font-family:'Playfair Display',Georgia,serif;font-size:31px;font-weight:700;color:var(--navy-3);margin:8px 0 4px;border-bottom:1.5px solid var(--gold);padding-bottom:8px;display:inline-block;min-width:60%;}
+    .certificate .npp{font-size:12px;color:#7A819A;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;}
+    .certificate .desc{font-size:13px;max-width:80%;color:#3A4560;line-height:1.65;margin-top:10px;font-family:'IBM Plex Sans',sans-serif;}
+    .certificate .desc b{color:var(--navy);}
+    .certificate .foot{display:flex;justify-content:space-between;width:100%;margin-top:auto;padding-top:26px;font-size:11px;color:#5C6682;font-family:'IBM Plex Sans',sans-serif;}
+    .certificate .foot div{text-align:center;flex:1;}
+    .certificate .foot .line{border-top:1px solid #B8A670;margin-top:30px;padding-top:6px;}
+
+    footer{text-align:center;font-size:12px;color:#7A819A;padding:20px;font-family:'IBM Plex Mono',monospace;}
+
+    @media (max-width:560px){
+      .headline h1{font-size:27px;}
+      .certificate{padding:22px 14px;border-width:7px;outline-offset:-14px;}
+      .certificate .title{font-size:17px;}
+      .certificate .name{font-size:20px;}
+      .certificate .desc{font-size:10.5px;max-width:92%;}
+      .certificate .foot{font-size:9px;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="headline">
+    <div class="badge">Post Test</div>
+    <h1>Post Test E-Learning<br><span>Finance For Non Finance</span></h1>
+    <p>PT Swadharma Sarana Informatika — Uji pemahaman Anda mengenai materi e-learning Finance For Non Finance dan dapatkan Sertifikat Kelulusan setelah menyelesaikan test ini.</p>
+  </div>
+
+  <div class="wrap">
+
+    <div class="card" id="biodataSection">
+      <div class="step-tag">SESI 1 DARI 2</div>
+      <h2>Data Diri Peserta</h2>
+      <div class="sub">Mohon isi data berikut dengan benar, data ini akan tercetak pada sertifikat Anda.</div>
+
+      <form id="biodataForm">
+        <label for="nama">Nama Peserta</label>
+        <input type="text" id="nama" placeholder="Contoh: Budi Santoso" required>
+
+        <label for="npp">NPP</label>
+        <input type="text" id="npp" placeholder="Contoh: 123456" required>
+
+        <label for="region">Region</label>
+        <select id="region" required>
+          <option value="" disabled selected>Pilih Region</option>
+          <option value="Region 1">Region 1</option><option value="Region 2">Region 2</option>
+          <option value="Region 3">Region 3</option><option value="Region 4">Region 4</option>
+          <option value="Region 5">Region 5</option><option value="Region 6">Region 6</option>
+          <option value="Region 7">Region 7</option><option value="Region 8">Region 8</option>
+          <option value="Region 9">Region 9</option><option value="Region 10">Region 10</option>
+        </select>
+
+        <label for="kantor">Kantor</label>
+        <input type="text" id="kantor" placeholder="Contoh: Kantor Cabang Jakarta" required>
+
+        <button type="submit" class="btn btn-primary">Lanjut ke Test &rarr;</button>
+      </form>
+    </div>
+
+    <div class="card" id="testSection" style="display:none;">
+      <div class="step-tag">SESI 2 DARI 2</div>
+      <h2>Post Test Pilihan Ganda</h2>
+      <div class="sub">Test mengenai materi e-learning Finance For Non Finance, terdiri dari 20 soal pilihan ganda. Nilai kelulusan minimal 70. Pastikan koneksi internet Anda stabil.</div>
+
+      <div id="startArea"><button id="btnStart" class="btn btn-primary">Mulai Test</button></div>
+      <div id="loadingArea" class="loader" style="display:none;"></div>
+
+      <div id="quizArea">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="q-counter" id="qCounter"></div>
+        <div class="q-text" id="qText"></div>
+        <div id="optionsArea"></div>
+        <div class="quiz-nav">
+          <button class="btn btn-outline" id="btnPrev">&larr; Sebelumnya</button>
+          <button class="btn btn-primary" id="btnNext">Berikutnya &rarr;</button>
+        </div>
+      </div>
+
+      <div id="calculatingArea" class="loader" style="display:none;"></div>
+    </div>
+
+    <div class="card" id="certSection">
+      <div class="step-tag" style="background:var(--success);color:#fff;">SELAMAT, ANDA LULUS</div>
+      <h2>Sertifikat Anda Telah Terbit</h2>
+      <div class="sub">Nilai Anda: <b id="skorLulusText"></b> — silakan unduh sertifikat Anda di bawah ini.</div>
+
+      <div class="cert-outer">
+        <div class="certificate" id="certificateNode">
+          <div class="co">PT Swadharma Sarana Informatika</div>
+          <div class="title">SERTIFIKAT KELULUSAN<small>E-Learning Finance For Non Finance</small></div>
+          <div class="given-to">Diberikan kepada</div>
+          <div class="name" id="certNama">-</div>
+          <div class="npp" id="certNpp">NPP: -</div>
+          <div class="desc">
+            Atas keberhasilannya menyelesaikan dan dinyatakan <b>LULUS</b> pada<br>
+            <b id="certTema">Post Test E-Learning Finance For Non Finance</b><br>
+            dengan perolehan nilai <b id="certNilai">-</b>
+          </div>
+          <div class="foot">
+            <div><div id="certTanggal">-</div><div class="line">Tanggal</div></div>
+            <div><div id="certKantorRegion">-</div><div class="line">Kantor / Region</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-actions">
+        <button class="btn btn-gold" id="btnDownloadPng">Unduh Sertifikat (PNG)</button>
+        <button class="btn btn-outline" id="btnDownloadPdf">Unduh Sertifikat (PDF)</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>&copy; <span id="yearNow"></span> PT Swadharma Sarana Informatika — Sistem Post Test E-Learning Finance For Non Finance</footer>
+
+  <div class="overlay" id="failOverlay">
+    <div class="modal fail">
+      <div class="icon">&#10007;</div>
+      <h3>Belum Memenuhi Passing Grade</h3>
+      <div class="score-fail" id="failScore">-</div>
+      <p id="failMsg">Nilai Anda belum mencapai passing grade, silakan ulangi post test.</p>
+      <button class="btn btn-primary" id="btnRetry" style="margin-top:16px;">Ulangi Post Test</button>
+    </div>
+  </div>
+
+  <script>
+    // Ganti dengan URL /exec dari deployment Apps Script Anda (deployment BARU untuk Code.gs ini)
+    const CONFIG = { APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbywuNb-MqQQwy6aRJd4y8NGPv0HHw2IM1Nq-Ye2WaLz0tXr9haMoCnjs3x9NHpNiePcbw/exec' };
+
+    const $ = function(id){ return document.getElementById(id); };
+    $('yearNow').textContent = new Date().getFullYear();
+
+    if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.indexOf('PASTE_URL') !== -1) {
+      $('startArea').innerHTML = '<p style="color:#B23A2E;font-size:13px;">Konfigurasi belum lengkap: isi CONFIG.APPS_SCRIPT_URL dengan URL /exec dari Apps Script Anda.</p>';
+    }
+
+    let biodata = {};
+    let questions = [];
+    let currentIndex = 0;
+    let answers = {};
+    let submitting = false;
+
+    function esc(s){
+      return String(s).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+
+    function showSpinner(el, text){
+      el.innerHTML = '<div class="spinner"></div>' + esc(text);
+      el.style.display = 'block';
+    }
+
+    function showError(el, title, err, retryFn){
+      el.innerHTML = '<div class="err">' + esc(title) + '</div>' +
+        '<small>' + esc(err.message || err) + '</small>' +
+        '<button class="btn btn-primary" id="btnErrRetry">Coba Lagi</button>';
+      el.style.display = 'block';
+      $('btnErrRetry').addEventListener('click', retryFn);
+    }
+
+    function parseJsonResponse(res){
+      return res.text().then(function(text){
+        try { return JSON.parse(text); }
+        catch (e) {
+          if (text.trim().indexOf('<') === 0) {
+            throw new Error('Server mengembalikan halaman HTML, bukan data. Pastikan deployment Apps Script diatur "Anyone" dan sudah di-deploy sebagai versi baru.');
+          }
+          throw new Error('Format respon dari server tidak dikenali.');
+        }
+      });
+    }
+
+    function fetchWithRetry(url, options, retriesLeft){
+      if (retriesLeft === undefined) retriesLeft = 2;
+      return fetch(url, options).then(parseJsonResponse).catch(function(err){
+        if (retriesLeft > 0) {
+          return new Promise(function(resolve){ setTimeout(resolve, 1200); }).then(function(){
+            return fetchWithRetry(url, options, retriesLeft - 1);
+          });
+        }
+        throw err;
+      });
+    }
+
+    $('biodataForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      biodata = {
+        nama: $('nama').value.trim(),
+        npp: $('npp').value.trim(),
+        region: $('region').value,
+        kantor: $('kantor').value.trim()
+      };
+      if (!biodata.nama || !biodata.npp || !biodata.region || !biodata.kantor) return;
+      $('biodataSection').style.display = 'none';
+      $('testSection').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+
+    function loadQuestions(){
+      $('startArea').style.display = 'none';
+      $('calculatingArea').style.display = 'none';
+      const loadArea = $('loadingArea');
+      showSpinner(loadArea, 'Memuat soal, mohon tunggu...');
+
+      // Tanpa header kustom => "simple request", tidak memicu CORS preflight
+      fetchWithRetry(CONFIG.APPS_SCRIPT_URL + '?action=getQuestions', undefined, 2)
+        .then(function(json){
+          if (!json.ok) throw new Error(json.error || 'Gagal memuat soal');
+          if (!json.data || !json.data.length) throw new Error('Soal kosong.');
+          questions = json.data;
+          loadArea.style.display = 'none';
+          $('quizArea').style.display = 'block';
+          currentIndex = 0;
+          renderQuestion();
+        })
+        .catch(function(err){
+          showError(loadArea, 'Gagal memuat soal. Periksa koneksi internet Anda.', err, loadQuestions);
+        });
+    }
+    $('btnStart').addEventListener('click', loadQuestions);
+
+    function renderQuestion(){
+      const q = questions[currentIndex];
+      $('progressFill').style.width = ((currentIndex / questions.length) * 100) + '%';
+      $('qCounter').textContent = 'Soal ' + (currentIndex + 1) + ' dari ' + questions.length +
+        '  |  Terjawab: ' + Object.keys(answers).length;
+      $('qText').textContent = q.soal;
+
+      const optArea = $('optionsArea');
+      optArea.innerHTML = '';
+      ['A','B','C','D'].forEach(function(letter){
+        const teks = q.pilihan[letter];
+        if (teks === undefined || teks === null || teks === '') return;
+        const div = document.createElement('div');
+        div.className = 'option' + (answers[q.index] === letter ? ' selected' : '');
+        const l = document.createElement('span'); l.className = 'letter'; l.textContent = letter;
+        const t = document.createElement('span'); t.textContent = teks;
+        div.appendChild(l); div.appendChild(t);
+        div.addEventListener('click', function(){ answers[q.index] = letter; renderQuestion(); });
+        optArea.appendChild(div);
+      });
+
+      $('btnPrev').disabled = currentIndex === 0;
+      $('btnNext').textContent = (currentIndex === questions.length - 1) ? 'Selesai & Kirim' : 'Berikutnya \u2192';
+    }
+
+    $('btnPrev').addEventListener('click', function(){
+      if (currentIndex > 0){ currentIndex--; renderQuestion(); }
+    });
+
+    $('btnNext').addEventListener('click', function(){
+      if (currentIndex < questions.length - 1){ currentIndex++; renderQuestion(); return; }
+      const kosong = questions.length - Object.keys(answers).length;
+      if (kosong > 0 && !confirm('Masih ada ' + kosong + ' soal yang belum dijawab. Tetap kirim jawaban?')) return;
+      submitAnswers();
+    });
+
+    function submitAnswers(){
+      if (submitting) return;
+      submitting = true;
+      $('quizArea').style.display = 'none';
+      const calcArea = $('calculatingArea');
+      showSpinner(calcArea, 'Menghitung nilai Anda...');
+
+      const payload = { nama: biodata.nama, npp: biodata.npp, region: biodata.region, kantor: biodata.kantor, jawaban: answers };
+      const body = new URLSearchParams();
+      body.set('action', 'submitTest');
+      body.set('payload', JSON.stringify(payload));
+
+      fetchWithRetry(CONFIG.APPS_SCRIPT_URL, { method: 'POST', body: body }, 1)
+        .then(function(json){
+          if (!json.ok) throw new Error(json.error || 'Gagal mengirim jawaban');
+          submitting = false;
+          calcArea.style.display = 'none';
+          handleResult(json.data);
+        })
+        .catch(function(err){
+          submitting = false;
+          showError(calcArea, 'Jawaban belum terkirim. Jawaban Anda masih tersimpan, silakan coba lagi.', err, submitAnswers);
+        });
+    }
+
+    function handleResult(result){
+      $('testSection').style.display = 'none';
+      if (!result.lulus){
+        $('failScore').textContent = result.nilai;
+        const syarat = result.lulusJikaSama === false ? 'di atas ' : '';
+        $('failMsg').textContent = 'Nilai Anda belum mencapai passing grade (' + syarat + result.passingGrade + '). Silakan ulangi post test.';
+        $('failOverlay').style.display = 'flex';
+      } else {
+        $('skorLulusText').textContent = result.nilai;
+        $('certNama').textContent = result.nama;
+        $('certNpp').textContent = 'NPP: ' + result.npp;
+        $('certTema').textContent = result.tema;
+        $('certNilai').textContent = result.nilai;
+        $('certTanggal').textContent = result.tanggal;
+        $('certKantorRegion').textContent = result.kantor + ' / ' + result.region;
+        $('certSection').style.display = 'block';
+      }
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    $('btnRetry').addEventListener('click', function(){
+      $('failOverlay').style.display = 'none';
+      answers = {}; currentIndex = 0; questions = [];
+      $('testSection').style.display = 'block';
+      $('quizArea').style.display = 'none';
+      $('calculatingArea').style.display = 'none';
+      $('loadingArea').style.display = 'none';
+      $('startArea').style.display = 'block';
+    });
+
+    function renderCertCanvas(){
+      const node = $('certificateNode');
+      return html2canvas(node, { scale: 3, backgroundColor: '#FDFCF7', useCORS: true });
+    }
+    function safeFileName(){
+      return (biodata.nama || 'peserta').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'peserta';
+    }
+
+    $('btnDownloadPng').addEventListener('click', function(){
+      renderCertCanvas().then(function(canvas){
+        const link = document.createElement('a');
+        link.download = 'Sertifikat-FinanceForNonFinance-' + safeFileName() + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }).catch(function(){ alert('Gagal membuat PNG, silakan coba lagi.'); });
+    });
+
+    $('btnDownloadPdf').addEventListener('click', function(){
+      renderCertCanvas().then(function(canvas){
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: [canvas.width, canvas.height] });
+        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+        pdf.save('Sertifikat-FinanceForNonFinance-' + safeFileName() + '.pdf');
+      }).catch(function(){ alert('Gagal membuat PDF, silakan coba lagi.'); });
+    });
+  </script>
+</body>
+</html>
