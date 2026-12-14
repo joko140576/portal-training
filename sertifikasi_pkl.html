@@ -111,7 +111,7 @@ small{color:#68748a}
         <div class="cc">
           <div class="company">PT SWADHARMA SARANA INFORMATIKA</div>
           <div class="title">Sertifikat<small>Praktek Kerja Lapangan</small></div>
-          <div><span class="no" id="cNo">No: SSI/magang/____/____</span></div>
+          <div><span class="no" id="cNo">No: SSI/PKL/____/____</span></div>
           <div class="given">Diberikan kepada</div>
           <div class="name" id="cNama">Nama Peserta</div>
           <div class="orn"><i></i></div>
@@ -203,7 +203,7 @@ $('btnGen').onclick = () => {
       .then(res => { if(res.error) throw new Error(res.error); done(res); })
       .catch(e => { $('btnGen').disabled=false; msg('Gagal menyimpan: ' + e.message, true); });
   } else { // mode pratinjau lokal (tanpa spreadsheet)
-    done({ nomor: `SSI/magang/${new Date().getFullYear()}/${Math.floor(1000+Math.random()*9000)}` });
+    done({ nomor: `SSI/PKL/${new Date().getFullYear()}/${Math.floor(1000+Math.random()*9000)}` });
     msg('EXEC_URL belum diisi: data TIDAK tersimpan ke spreadsheet.', true);
   }
 };
