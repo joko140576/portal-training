@@ -42,6 +42,19 @@
   .nav-item.active i{color:#6fa2ff;}
   .nav-item.active::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;background:var(--accent);border-radius:3px;}
   .nav-item .badge{margin-left:auto;font-size:10px;font-weight:700;background:rgba(255,255,255,.08);color:#c6cee6;padding:2px 7px;border-radius:99px;}
+  .sidebar-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:12px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;}
+  .sidebar-nav::-webkit-scrollbar{width:6px;}
+  .sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:6px;}
+  .sidebar-nav::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.28);}
+  .brand,.sidebar-foot{flex-shrink:0;}
+  .has-submenu{list-style:none;}
+  .submenu-toggle{user-select:none;}
+  .submenu-toggle .submenu-arrow{margin-left:auto;width:auto;font-size:11px;transition:transform .25s ease;}
+  .has-submenu.open>.submenu-toggle{background:rgba(255,255,255,.05);color:#fff;}
+  .has-submenu.open>.submenu-toggle .submenu-arrow{transform:rotate(180deg);}
+  .submenu{list-style:none;margin:0;padding:0 0 0 12px;display:flex;flex-direction:column;gap:2px;max-height:0;overflow:hidden;transition:max-height .25s ease,margin .25s ease;}
+  .has-submenu.open>.submenu{max-height:160px;margin-top:2px;}
+  .submenu .nav-item{font-size:13px;padding:9px 12px;}
   .sidebar-foot{margin-top:auto;padding:16px 20px 20px;border-top:1px solid rgba(255,255,255,.06);font-size:11.5px;color:#5f6a8c;}
   .sync-pill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:8px 10px;margin-bottom:10px;}
   .sync-dot{width:7px;height:7px;border-radius:50%;background:#3ec98a;flex-shrink:0;box-shadow:0 0 0 3px rgba(62,201,138,.18);}
@@ -215,6 +228,7 @@
     <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Tutup menu"><i class="fa-solid fa-xmark"></i></button>
   </div>
 
+  <div class="sidebar-nav">
   <div class="side-section-label">Portal</div>
   <ul class="nav-list">
     <li class="nav-item active" data-page="dashboard"><i class="fa-solid fa-chalkboard-user"></i>Dashboard Training</li>
@@ -232,7 +246,25 @@
     <li class="nav-item" onclick="window.open('https://ssi-game.vercel.app', '_blank')" style="cursor:pointer;">
     <i class="fa-solid fa-gamepad"></i> Gamifikasi
     <span class="badge">SSI</span></li>
+
+    <!-- MENU SERTIFIKASI MAGANG / PKL -->
+    <li class="has-submenu" id="menuMagang">
+      <div class="nav-item submenu-toggle" id="menuMagangToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="submenuMagang">
+        <i class="fa-solid fa-graduation-cap"></i>
+        Sertifikasi Magang/PKL
+        <i class="fa-solid fa-chevron-down submenu-arrow"></i>
+      </div>
+      <ul class="submenu" id="submenuMagang">
+        <li class="nav-item" onclick="window.location.href='sertifikasi_magang.html'">
+          <i class="fa-solid fa-file-lines"></i>Sertifikasi Magang
+        </li>
+        <li class="nav-item" onclick="window.location.href='sertifikasi_pkl.html'">
+          <i class="fa-solid fa-file-lines"></i>Sertifikasi PKL
+        </li>
+      </ul>
+    </li>
   </ul>
+  </div>
 
   <div class="sidebar-foot">
     <div class="sync-pill">
@@ -531,6 +563,22 @@ function switchPage(key){
 document.querySelectorAll('.nav-item[data-page]').forEach(item=>{
   item.addEventListener('click', ()=> switchPage(item.dataset.page));
 });
+
+/* ================= DROPDOWN SERTIFIKASI MAGANG/PKL ================= */
+(function(){
+  const menu = document.getElementById('menuMagang');
+  const toggle = document.getElementById('menuMagangToggle');
+  if(!menu || !toggle) return;
+  const flip = ()=>{
+    const open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if(open){
+      setTimeout(()=> menu.scrollIntoView({block:'nearest', behavior:'smooth'}), 260);
+    }
+  };
+  toggle.addEventListener('click', flip);
+  toggle.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); flip(); } });
+})();
 
 /* ================= SIDEBAR HAMBURGER ================= */
 const sidebarEl = document.getElementById('sidebarEl');
