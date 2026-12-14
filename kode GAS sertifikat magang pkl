@@ -1,0 +1,77 @@
+/**
+ * API Generator Sertifikat PKL - PT Swadharma Sarana Informatika
+ * Pasang dari Spreadsheet: Extensions > Apps Script, lalu Deploy sebagai Web app.
+ * Execute as: Me | Who has access: Anyone
+ */
+const SHEET_NAME = 'Data Sertifikat';
+const HEADERS = ['Timestamp', 'No Sertifikat', 'Nama', 'Asal Instansi', 'Tanggal Mulai', 'Tanggal Selesai', 'Periode'];
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** GET  ?action=history  -> riwayat 50 data terakhir */
+function doGet(e) {
+  try {
+    const action = e && e.parameter && e.parameter.action;
+    if (action === 'history') return json_(getHistory_());
+    return json_({ ok: true, info: 'API Sertifikat PKL aktif' });
+  } catch (err) {
+    return json_({ error: err.message });
+  }
+}
+
+/** POST body JSON: {action:'save', data:{nama,instansi,mulai,selesai,periode}} */
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    if (body.action === 'save') return json_(saveCertificate_(body.data));
+    return json_({ error: 'Action tidak dikenal' });
+  } catch (err) {
+    return json_({ error: err.message });
+  }
+}
+
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(SHEET_NAME);
+    sh.appendRow(HEADERS);
+    sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#0b2447').setFontColor('#ffffff');
+    sh.setFrozenRows(1);
+    sh.getRange('B:B').setNumberFormat('@');
+    sh.setColumnWidths(1, HEADERS.length, 170);
+  }
+  return sh;
+}
+
+/** Nomor unik: SSI/magang/TAHUN/NOMOR-RANDOM */
+function saveCertificate_(d) {
+  if (!d || !d.nama || !d.mulai || !d.selesai) throw new Error('Data belum lengkap');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = getSheet_();
+    const year = new Date().getFullYear();
+    const last = sh.getLastRow();
+    const existing = last > 1 ? sh.getRange(2, 2, last - 1, 1).getValues().flat() : [];
+    let no;
+    do {
+      no = 'SSI/magang/' + year + '/' + Math.floor(1000 + Math.random() * 9000);
+    } while (existing.indexOf(no) !== -1);
+    sh.appendRow([new Date(), no, d.nama, d.instansi || '', d.mulai, d.selesai, d.periode || '']);
+    return { nomor: no };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getHistory_() {
+  const sh = getSheet_();
+  const last = sh.getLastRow();
+  if (last < 2) return [];
+  const start = Math.max(2, last - 49);
+  const rows = sh.getRange(start, 1, last - start + 1, HEADERS.length).getDisplayValues();
+  return rows.reverse().map(r => ({ nomor: r[1], nama: r[2], instansi: r[3], mulai: r[4], selesai: r[5], periode: r[6] }));
+}
