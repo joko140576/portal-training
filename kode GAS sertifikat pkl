@@ -58,7 +58,7 @@ function saveCertificate_(d) {
     const existing = last > 1 ? sh.getRange(2, 2, last - 1, 1).getValues().flat() : [];
     let no;
     do {
-      no = 'SSI/magang/' + year + '/' + Math.floor(1000 + Math.random() * 9000);
+      no = 'SSI/PKL/' + year + '/' + Math.floor(1000 + Math.random() * 9000);
     } while (existing.indexOf(no) !== -1);
     sh.appendRow([new Date(), no, d.nama, d.instansi || '', d.mulai, d.selesai, d.periode || '']);
     return { nomor: no };
