@@ -1,11 +1,15 @@
-
-<!-- DESKRIPSI -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
 <title>Pelatihan PT SSI</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7f1d1d">
+
+<!-- FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- BOOTSTRAP 5 -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,34 +18,355 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
 <style>
-body {
-    background: linear-gradient(to bottom right, #fff8e6, #f6e7c5);
-    font-family: 'Segoe UI', sans-serif;
+:root{
+    --gold:#d4af37;
+    --gold-d:#b08a2e;
+    --gold-l:#f6e7c5;
+    --cream:#fff8e6;
+    --red:#c62828;
+    --red-d:#7f1d1d;
+    --ink:#2b2118;
+    --muted:#7a6a55;
+    --line:#eadfbf;
+    --ok:#198754;
+    --radius:22px;
+    --shadow:0 18px 45px -18px rgba(127,29,29,.35);
 }
-.mainbox { max-width: 1200px; margin:auto; }
-.card { border-radius:16px; border:none; }
-.card-header {
-    background:#d4af37;
+
+*{ -webkit-tap-highlight-color:transparent; }
+
+body{
+    font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,#fff8e6 0%,#f6e7c5 100%);
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+}
+/* dekorasi latar */
+body::before,body::after{
+    content:"";
+    position:fixed;
+    z-index:-1;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:.55;
+    pointer-events:none;
+}
+body::before{ width:420px;height:420px;top:-120px;left:-120px;background:radial-gradient(circle,#d4af37,transparent 70%); }
+body::after { width:480px;height:480px;bottom:-160px;right:-140px;background:radial-gradient(circle,#c62828,transparent 70%); opacity:.28; }
+
+.mainbox{ max-width:860px; margin:auto; }
+
+/* ============ HERO ============ */
+.hero{
+    position:relative;
+    overflow:hidden;
     color:#fff;
-    font-weight:600;
-    border-radius:16px 16px 0 0;
+    text-align:center;
+    padding:42px 28px 38px;
+    border-radius:var(--radius);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(212,175,55,.35), transparent 45%),
+        radial-gradient(circle at 90% 90%, rgba(212,175,55,.22), transparent 40%),
+        linear-gradient(135deg,#7f1d1d 0%,#a32424 55%,#7f1d1d 100%);
+    box-shadow:var(--shadow);
+    border:1px solid rgba(212,175,55,.5);
 }
+.hero::after{ /* garis emas tipis di bawah */
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:5px;
+    background:linear-gradient(90deg,transparent,var(--gold),#f3dc8a,var(--gold),transparent);
+}
+.hero-icon{
+    width:76px;height:76px;
+    margin:0 auto 16px;
+    display:grid;place-items:center;
+    font-size:2.2rem;
+    color:var(--red-d);
+    background:linear-gradient(145deg,#f3dc8a,var(--gold));
+    border-radius:50%;
+    box-shadow:0 0 0 7px rgba(255,255,255,.12),0 10px 25px rgba(0,0,0,.25);
+    animation:floaty 4s ease-in-out infinite;
+}
+.hero-badge{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    padding:5px 14px;
+    border-radius:50px;
+    color:var(--gold-l);
+    border:1px solid rgba(246,231,197,.45);
+    background:rgba(255,255,255,.08);
+    margin-bottom:12px;
+}
+.hero h3{ font-weight:800; font-size:clamp(1.6rem,4.5vw,2.2rem); margin-bottom:.45rem; color:#fff!important; }
+/* NOTE: jangan beri text-transform pada h5 ini, teksnya dipakai di sertifikat */
+.hero h5.text-muted{
+    color:rgba(255,255,255,.88)!important;
+    font-weight:500;
+    font-size:clamp(.95rem,2.6vw,1.1rem);
+    line-height:1.5;
+    max-width:620px;
+    margin:0 auto;
+}
+.hero-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+.hero-chips span{
+    font-size:.78rem; font-weight:600;
+    padding:6px 12px; border-radius:50px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.18);
+    color:#fff;
+}
+.hero-chips i{ color:var(--gold); margin-right:5px; }
+
+/* ============ STEPPER ============ */
+#stepper{
+    display:flex; align-items:center; justify-content:center;
+    gap:0; margin:26px auto 22px; max-width:520px;
+}
+#stepper .step{ display:flex; flex-direction:column; align-items:center; gap:6px; flex:0 0 auto; width:90px; text-align:center; }
+#stepper .dot{
+    width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;
+    font-weight:700;font-size:.95rem;
+    background:#fff; color:var(--muted);
+    border:2px solid var(--line);
+    transition:all .35s ease;
+}
+#stepper .lbl{ font-size:.74rem; font-weight:600; color:var(--muted); transition:color .3s; }
+#stepper .bar{ flex:1 1 auto; height:3px; background:var(--line); border-radius:3px; margin-bottom:22px; position:relative; overflow:hidden; }
+#stepper .bar::after{ content:""; position:absolute; inset:0; width:0; background:linear-gradient(90deg,var(--gold),var(--red)); transition:width .5s ease; }
+#stepper .bar.fill::after{ width:100%; }
+#stepper .step.active .dot{
+    background:linear-gradient(145deg,var(--red),var(--red-d));
+    color:#fff; border-color:var(--gold);
+    box-shadow:0 0 0 5px rgba(198,40,40,.15);
+    transform:scale(1.1);
+}
+#stepper .step.active .lbl{ color:var(--red-d); }
+#stepper .step.done .dot{ background:var(--gold); border-color:var(--gold); color:#fff; }
+#stepper .step.done .dot .n{ display:none; }
+#stepper .step .chk{ display:none; }
+#stepper .step.done .chk{ display:inline; }
+
+/* ============ KARTU ============ */
+.card{
+    border:none;
+    border-radius:var(--radius);
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(6px);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    animation:fadeUp .55s ease both;
+}
+.card-header{
+    background:linear-gradient(90deg,var(--red-d),var(--red))!important;
+    color:#fff;
+    font-weight:700;
+    letter-spacing:.02em;
+    padding:16px 24px;
+    border-bottom:3px solid var(--gold);
+    border-radius:0!important;
+}
+.card-header i{ color:var(--gold); }
+
+/* ============ FORM ============ */
+.form-label{ font-weight:600; font-size:.88rem; color:var(--ink); margin-bottom:6px; }
+.form-label .req{ color:var(--red); }
+.input-group-text{
+    background:var(--cream);
+    border:1.5px solid var(--line);
+    border-right:none;
+    color:var(--gold-d);
+    border-radius:12px 0 0 12px;
+    padding:0 14px;
+}
+.form-control,.form-select{
+    border:1.5px solid var(--line);
+    border-radius:0 12px 12px 0;
+    padding:.7rem .9rem;
+    background-color:#fff;
+    font-size:.95rem;
+    transition:border-color .2s, box-shadow .2s;
+}
+.input-group:focus-within .input-group-text{ border-color:var(--gold); color:var(--red); background:#fff3cf; }
+.form-control:focus,.form-select:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 0 .22rem rgba(212,175,55,.25);
+}
+.form-control::placeholder{ color:#b8aa90; }
+
+/* ============ TOMBOL ============ */
+.btn-danger{
+    background:linear-gradient(135deg,var(--red) 0%,var(--red-d) 100%);
+    border:none;
+    border-radius:14px;
+    padding:.85rem 1.2rem!important;
+    letter-spacing:.02em;
+    box-shadow:0 10px 22px -10px rgba(198,40,40,.7);
+    position:relative;
+    overflow:hidden;
+    transition:transform .2s, box-shadow .2s, filter .2s;
+}
+.btn-danger::after{ /* kilau */
+    content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:skewX(-20deg);
+    transition:left .6s ease;
+}
+.btn-danger:hover:not(:disabled)::after{ left:130%; }
+.btn-danger:hover:not(:disabled),.btn-danger:focus-visible{
+    background:linear-gradient(135deg,#d93030 0%,#8f2323 100%);
+    transform:translateY(-2px);
+    box-shadow:0 16px 28px -12px rgba(198,40,40,.8);
+}
+.btn-danger:active{ transform:translateY(0); }
+.btn-danger:disabled{ filter:grayscale(.4); opacity:.75; }
+
 .hidden{display:none}
+
+/* ============ SOAL ============ */
+#progressWrap{
+    position:sticky; top:0; z-index:50;
+    margin:0 -2px 14px;
+    padding:12px 16px;
+    border-radius:16px;
+    background:rgba(255,248,230,.92);
+    backdrop-filter:blur(8px);
+    border:1px solid var(--line);
+    box-shadow:0 8px 20px -14px rgba(0,0,0,.4);
+}
+#progressWrap .top{ display:flex; justify-content:space-between; align-items:center; font-size:.82rem; font-weight:700; color:var(--red-d); margin-bottom:8px; }
+#progressTrack{ height:9px; border-radius:20px; background:#eadfbf; overflow:hidden; }
+#progressBar{ height:100%; width:0; border-radius:20px; background:linear-gradient(90deg,var(--gold),var(--red)); transition:width .4s ease; }
+
 .soal-box{
     background:#fff;
-    padding:18px;
-    border-radius:12px;
-    border:1px solid #e3d7ac;
-    margin-bottom:15px;
+    padding:20px 20px 14px;
+    border-radius:16px;
+    border:1px solid var(--line);
+    border-left:6px solid var(--line);
+    margin-bottom:16px;
+    transition:border-color .25s, box-shadow .25s, transform .25s;
+    animation:fadeUp .5s ease both;
 }
+.soal-box:hover{ box-shadow:0 12px 26px -16px rgba(127,29,29,.5); }
+.soal-box:has(input:checked){ border-left-color:var(--gold); }
+.soal-box > b{ display:block; font-size:1.02rem; line-height:1.55; color:var(--ink); }
+.soal-box > br{ display:none; }
+.soal-box > b{ margin-bottom:14px; }
+
+.soal-box label.d-block{
+    display:flex!important;
+    align-items:flex-start;
+    gap:.75rem;
+    padding:.75rem .95rem;
+    margin-bottom:.55rem;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    cursor:pointer;
+    font-size:.95rem;
+    line-height:1.5;
+    transition:all .2s ease;
+    background:#fff;
+}
+.soal-box label.d-block:hover{ border-color:var(--gold); background:#fffaf0; transform:translateX(3px); }
+.soal-box label.d-block:has(input:checked){
+    border-color:var(--red);
+    background:linear-gradient(90deg,#fff1f1,#fff8f8);
+    box-shadow:0 0 0 3px rgba(198,40,40,.12);
+    font-weight:600;
+}
+.soal-box input[type=radio]{
+    accent-color:var(--red);
+    width:1.15rem; height:1.15rem;
+    margin-top:.2rem;
+    flex:none;
+    cursor:pointer;
+}
+
+/* ============ HASIL ============ */
+#hasilBox{
+    border-radius:var(--radius);
+    padding:36px 24px 32px!important;
+    animation:pop .6s cubic-bezier(.2,1.3,.4,1) both;
+}
+#hasilBox.lulus{ border-top:6px solid var(--ok); }
+#hasilBox.gagal{ border-top:6px solid var(--red); }
+
+.score-ring{
+    --p:0;
+    --ringc:var(--red);
+    width:170px;height:170px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    display:grid;place-items:center;
+    background:conic-gradient(var(--ringc) calc(var(--p)*1%), #efe6cc 0);
+    position:relative;
+    box-shadow:0 14px 30px -14px rgba(0,0,0,.4);
+}
+#hasilBox.lulus .score-ring{ --ringc:var(--ok); }
+.score-ring::before{ content:""; position:absolute; inset:14px; background:#fff; border-radius:50%; }
+.score-ring .inner{ position:relative; text-align:center; line-height:1; }
+.score-ring #ringNum{ font-size:3.2rem; font-weight:800; color:var(--ink); }
+.score-ring small{ display:block; font-size:.72rem; font-weight:700; color:var(--muted); letter-spacing:.14em; margin-top:6px; }
+
+#statusIcon{ font-size:2.2rem; }
+#hasilBox.lulus #statusIcon{ color:var(--ok); }
+#hasilBox.gagal #statusIcon{ color:var(--red); }
+#statusJudul{ font-weight:800; font-size:1.5rem; margin:4px 0 6px; }
+#statusDesk{ color:var(--muted); max-width:430px; margin:0 auto; font-size:.95rem; }
+
+/* h4 asli tetap ada (untuk aksesibilitas), disembunyikan secara visual */
+#tampilNilai{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap;
+}
+#hasilBox .btn{ min-width:230px; }
+
+/* ============ LOADING ============ */
 #loadingOverlay{
     position:fixed;
     inset:0;
-    background:rgba(255,255,255,.85);
+    background:rgba(255,248,230,.82);
+    backdrop-filter:blur(6px);
     display:none;
     justify-content:center;
     align-items:center;
     z-index:9999;
+}
+#loadingOverlay .box{
+    background:#fff; padding:30px 38px; border-radius:20px;
+    box-shadow:var(--shadow); border:1px solid var(--line);
+}
+#loadingOverlay .spinner-border{
+    width:3rem;height:3rem;border-width:.32rem;
+    color:var(--red);
+    border-right-color:var(--gold);
+}
+#loadingText{ color:var(--red-d); margin-bottom:0; }
+
+/* ============ FOOTER ============ */
+.foot{ text-align:center; font-size:.78rem; color:var(--muted); margin-top:30px; }
+
+/* ============ ANIMASI ============ */
+@keyframes fadeUp{ from{opacity:0;transform:translateY(16px);} to{opacity:1;transform:none;} }
+@keyframes pop{ from{opacity:0;transform:scale(.92);} to{opacity:1;transform:none;} }
+@keyframes floaty{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ animation:none!important; transition:none!important; }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:576px){
+    .hero{ padding:32px 18px 30px; }
+    #stepper .step{ width:72px; }
+    .card-body{ padding:1.25rem!important; }
+    .soal-box{ padding:16px 14px 10px; }
+    #hasilBox .btn{ width:100%; }
 }
 </style>
 </head>
@@ -50,24 +375,39 @@ body {
 
 <!-- LOADING -->
 <div id="loadingOverlay">
-    <div class="text-center">
+    <div class="text-center box">
         <div class="spinner-border"></div>
-        <p class="mt-3 fw-bold">Mengambil soal...</p>
+        <p class="mt-3 fw-bold" id="loadingText">Mengambil soal...</p>
     </div>
 </div>
 
-<div class="container mainbox py-5">
+<div class="container mainbox py-4 py-md-5">
 
     <!-- JUDUL -->
-    <div class="text-center mb-4">
+    <div class="hero mb-4">
+        <div class="hero-icon"><i class="bi bi-mortarboard-fill"></i></div>
+        <span class="hero-badge">Learning &amp; Development</span>
         <h3 class="fw-bold text-dark">
-            <i class="bi bi-mortarboard-fill me-2"></i>
             Pelatihan Online PT SSI
         </h3>
         <h5 class="text-muted">
             <i class="bi bi-journal-text me-1"></i>
             Sosialisasi UU PDP dan Anti pencucian uang dan pendanaan Terorisme
         </h5>
+        <div class="hero-chips">
+            <span><i class="bi bi-ui-radios"></i>Pilihan ganda</span>
+            <span><i class="bi bi-bullseye"></i>Nilai lulus 70</span>
+            <span><i class="bi bi-patch-check-fill"></i>Sertifikat otomatis</span>
+        </div>
+    </div>
+
+    <!-- STEPPER -->
+    <div id="stepper" aria-label="Tahapan">
+        <div class="step active"><div class="dot"><span class="n">1</span><i class="bi bi-check-lg chk"></i></div><div class="lbl">Data Peserta</div></div>
+        <div class="bar"></div>
+        <div class="step"><div class="dot"><span class="n">2</span><i class="bi bi-check-lg chk"></i></div><div class="lbl">Post Test</div></div>
+        <div class="bar"></div>
+        <div class="step"><div class="dot"><span class="n">3</span><i class="bi bi-check-lg chk"></i></div><div class="lbl">Hasil</div></div>
     </div>
 
     <!-- FORM PESERTA -->
@@ -80,191 +420,267 @@ body {
 
         <div class="card-body p-4">
 
-            <!-- NAMA -->
-            <div class="mb-3">
-                <label class="form-label fw-semibold">
-                    <i class="bi bi-person-fill me-1 text-success"></i>
-                    Nama Pegawai
-                </label>
-                <input id="nama" class="form-control" placeholder="Nama Pegawai">
-            </div>
+            <div class="row g-3">
 
-            <!-- NPP -->
-            <div class="mb-3">
-                <label class="form-label fw-semibold">
-                    <i class="bi bi-credit-card-2-front-fill me-1 text-success"></i>
-                    NPP
-                </label>
-                <input id="npp" class="form-control" placeholder="NPP">
-            </div>
+                <!-- NAMA -->
+                <div class="col-12">
+                    <label class="form-label" for="nama">Nama Pegawai <span class="req">*</span></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                        <input id="nama" class="form-control" placeholder="Nama Pegawai" autocomplete="name">
+                    </div>
+                </div>
 
-            <!-- REGION -->
-            <div class="mb-3">
-                <label class="form-label fw-semibold">
-                    <i class="bi bi-geo-alt-fill me-1 text-success"></i>
-                    Region
-                </label>
-                <select id="region" class="form-select">
-                    <option value="">-- Pilih Region --</option>
-                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-                    <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
-                </select>
-            </div>
+                <!-- NPP -->
+                <div class="col-md-6">
+                    <label class="form-label" for="npp">NPP <span class="req">*</span></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-credit-card-2-front-fill"></i></span>
+                        <input id="npp" class="form-control" placeholder="NPP" inputmode="numeric">
+                    </div>
+                </div>
 
-            <!-- UNIT -->
-            <div class="mb-3">
-                <label class="form-label fw-semibold">
-                    <i class="bi bi-building-fill me-1 text-success"></i>
-                    Unit
-                </label>
-                <input id="unit" class="form-control" placeholder="Unit (contoh: TWU Bekasi)">
-            </div>
+                <!-- REGION -->
+                <div class="col-md-6">
+                    <label class="form-label" for="region">Region</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                        <select id="region" class="form-select">
+                            <option value="">-- Pilih Region --</option>
+                            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                            <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+                        </select>
+                    </div>
+                </div>
 
-            <!-- JABATAN -->
-            <div class="mb-4">
-                <label class="form-label fw-semibold">
-                    <i class="bi bi-briefcase-fill me-1 text-success"></i>
-                    Jabatan
-                </label>
-                <select id="jabatan" class="form-select">
-                    <option value="">-- Jabatan --</option>
-                    <option>GM</option>
-                    <option>Ceo Region</option>
-                    <option>Deputy</option>
-                    <option>Senior Manager</option>
-                    <option>Manager</option>
-                    <option>Asisten Manager</option>
-                    <option>Staf</option>
-                </select>
+                <!-- UNIT -->
+                <div class="col-md-6">
+                    <label class="form-label" for="unit">Unit</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-building-fill"></i></span>
+                        <input id="unit" class="form-control" placeholder="Unit (contoh: TWU Bekasi)">
+                    </div>
+                </div>
+
+                <!-- JABATAN -->
+                <div class="col-md-6">
+                    <label class="form-label" for="jabatan">Jabatan</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-briefcase-fill"></i></span>
+                        <select id="jabatan" class="form-select">
+                            <option value="">-- Jabatan --</option>
+                            <option>GM</option>
+                            <option>Ceo Region</option>
+                            <option>Deputy</option>
+                            <option>Senior Manager</option>
+                            <option>Manager</option>
+                            <option>Asisten Manager</option>
+                            <option>Staf</option>
+                        </select>
+                    </div>
+                </div>
+
             </div>
 
             <!-- BUTTON -->
-            <button 
-                class="btn btn-danger text-white w-100 fw-bold py-2 shadow-sm"
+            <button
+                id="btnMulai"
+                class="btn btn-danger text-white w-100 fw-bold py-2 shadow-sm mt-4"
                 onclick="mulaiPostTest()">
                 <i class="bi bi-play-circle-fill me-2"></i>
                 Mulai Post Test
             </button>
 
+            <p class="text-center mt-3 mb-0" style="font-size:.78rem;color:var(--muted)">
+                <i class="bi bi-info-circle me-1"></i>Kolom bertanda <span style="color:var(--red)">*</span> wajib diisi
+            </p>
+
         </div>
     </div>
 
-</div>
+    <!-- KUIS -->
+    <div id="kuisBox" class="hidden mt-4">
 
+        <div id="progressWrap">
+            <div class="top">
+                <span><i class="bi bi-pencil-square me-1"></i>Post Test</span>
+                <span id="progressText">0 / 0 terjawab</span>
+            </div>
+            <div id="progressTrack"><div id="progressBar"></div></div>
+        </div>
 
-<!-- KUIS -->
-<div id="kuisBox" class="hidden mt-4">
-<div class="card shadow">
-<div class="card-header bg-danger">Post Test</div>
-<div class="card-body">
-<div id="listSoal"></div>
-<button class="btn btn-danger w-100 fw-bold" onclick="kumpulkan()">Kumpulkan Jawaban</button>
-</div>
-</div>
-</div>
+        <div class="card shadow">
+            <div class="card-header bg-danger">Post Test</div>
+            <div class="card-body">
+                <div id="listSoal"></div>
+                <button class="btn btn-danger w-100 fw-bold" onclick="kumpulkan()">
+                    <i class="bi bi-send-check-fill me-2"></i>Kumpulkan Jawaban
+                </button>
+            </div>
+        </div>
+    </div>
 
-<!-- HASIL -->
-<div id="hasilBox" class="hidden mt-4 card shadow p-4 text-center">
-<h4 id="tampilNilai"></h4>
-<button id="btnCetak" class="btn btn-danger mt-3 hidden" onclick="cetakSertifikat()">Cetak Sertifikat</button>
-<button id="btnUlang" class="btn btn-danger mt-3 hidden" onclick="ulangKuis()">Ulangi Post Test</button>
-</div>
+    <!-- HASIL -->
+    <div id="hasilBox" class="hidden mt-4 card shadow p-4 text-center">
+        <div class="score-ring" id="scoreRing">
+            <div class="inner">
+                <span id="ringNum">0</span>
+                <small>NILAI</small>
+            </div>
+        </div>
+        <div id="statusIcon"><i class="bi bi-trophy-fill"></i></div>
+        <div id="statusJudul"></div>
+        <p id="statusDesk" class="mb-3"></p>
+
+        <h4 id="tampilNilai"></h4>
+        <button id="btnCetak" class="btn btn-danger mt-3 hidden" onclick="cetakSertifikat()"><i class="bi bi-printer-fill me-2"></i>Cetak Sertifikat</button>
+        <button id="btnUlang" class="btn btn-danger mt-3 hidden" onclick="ulangKuis()"><i class="bi bi-arrow-repeat me-2"></i>Ulangi Post Test</button>
+    </div>
+
+    <div class="foot">Sistem Pelatihan Online PT SSI</div>
 
 </div>
 
 <script>
-const WEBAPP = "https://script.google.com/macros/s/AKfycbxcpTvQSMqCofhj5b9ir78PKqsOpcDoJCGl_XC5CBhYZOjWe2z4Z-HvMr2gQhElPw8e/exec";
+const WEBAPP = "https://script.google.com/macros/s/AKfycbzn-XD0px3lzGfKowT-W6Sj5D2Eue1ROUeAAnSyIYlnqXyMpfl3H18fejKOSWMDV4rL/exec";
+const NILAI_LULUS = 70;
 
-const formPeserta = document.getElementById("formPeserta");
-const kuisBox = document.getElementById("kuisBox");
-const hasilBox = document.getElementById("hasilBox");
-const btnCetak = document.getElementById("btnCetak");
-const btnUlang = document.getElementById("btnUlang");
-const tampilNilai = document.getElementById("tampilNilai");
-const listSoal = document.getElementById("listSoal");
+const formPeserta    = document.getElementById("formPeserta");
+const kuisBox        = document.getElementById("kuisBox");
+const hasilBox       = document.getElementById("hasilBox");
+const btnCetak       = document.getElementById("btnCetak");
+const btnUlang       = document.getElementById("btnUlang");
+const btnMulai       = document.getElementById("btnMulai");
+const tampilNilai    = document.getElementById("tampilNilai");
+const listSoal       = document.getElementById("listSoal");
 const loadingOverlay = document.getElementById("loadingOverlay");
 
 let DATA_SOAL = [];
 let USER = {};
+let sedangKirim = false;
 
-async function mulaiPostTest(){
-    USER.nama = nama.value;
-    USER.npp = npp.value;
-    USER.region = region.value;
-    USER.unit = unit.value;
-    USER.jabatan = jabatan.value;
+/* Header text/plain = "simple request" -> tidak kena preflight CORS (GAS tidak mendukung preflight) */
+function postKeGAS(action, payload) {
+    return fetch(WEBAPP + "?action=" + action, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+    });
+}
 
-    if(!USER.nama || !USER.npp){
+function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+}
+
+/* ================= MULAI TEST ================= */
+async function mulaiPostTest() {
+    if (sedangKirim) return;
+
+    USER.nama    = document.getElementById("nama").value.trim();
+    USER.npp     = document.getElementById("npp").value.trim();
+    USER.region  = document.getElementById("region").value;
+    USER.unit    = document.getElementById("unit").value.trim();
+    USER.jabatan = document.getElementById("jabatan").value;
+
+    if (!USER.nama || !USER.npp) {
         alert("Nama & NPP wajib diisi");
         return;
     }
 
-    fetch(WEBAPP+"?action=simpandata",{method:"POST",body:JSON.stringify(USER)});
+    sedangKirim = true;
+    btnMulai.disabled = true;
     formPeserta.classList.add("hidden");
-    loadingOverlay.style.display="flex";
+    loadingOverlay.style.display = "flex";
 
-    const res = await fetch(WEBAPP+"?action=getsoal");
-    DATA_SOAL = await res.json();
+    try {
+        // simpan data peserta (tidak perlu ditunggu)
+        postKeGAS("simpandata", USER).catch(() => {});
 
-    let html="";
-    DATA_SOAL.forEach((s,i)=>{
-        html+=`
-        <div class="soal-box">
-            <b>${i+1}. ${s.soal}</b><br><br>
-            ${["A","B","C","D"].map(p=>`
-                <label class="d-block">
-                <input type="radio" name="soal${i}" value="${p}">
-                ${p}. ${s["opsi"+p]}
-                </label>
-            `).join("")}
-        </div>`;
-    });
+        const res = await fetch(WEBAPP + "?action=getsoal");
+        if (!res.ok) throw new Error("HTTP " + res.status);
 
-    listSoal.innerHTML = html;
-    loadingOverlay.style.display="none";
-    kuisBox.classList.remove("hidden");
+        const teks = await res.text();
+        let hasil;
+        try {
+            hasil = JSON.parse(teks);
+        } catch (e) {
+            throw new Error("Balasan server bukan JSON. Cek akses deployment (Anyone) dan nama sheet SOAL.");
+        }
+
+        if (hasil && hasil.error) throw new Error(hasil.error);
+        if (!Array.isArray(hasil) || hasil.length === 0) throw new Error("Soal kosong / belum diisi di sheet SOAL");
+
+        DATA_SOAL = hasil;
+
+        let html = "";
+        DATA_SOAL.forEach((s, i) => {
+            html += `
+            <div class="soal-box">
+                <b>${i + 1}. ${esc(s.soal)}</b><br><br>
+                ${["A", "B", "C", "D"].map(p => `
+                    <label class="d-block">
+                        <input type="radio" name="soal${i}" value="${p}">
+                        ${p}. ${esc(s["opsi" + p])}
+                    </label>
+                `).join("")}
+            </div>`;
+        });
+
+        listSoal.innerHTML = html;
+        kuisBox.classList.remove("hidden");
+
+    } catch (err) {
+        console.error(err);
+        alert("Gagal mengambil soal: " + err.message);
+        formPeserta.classList.remove("hidden");   // kembalikan form supaya bisa coba lagi
+    } finally {
+        loadingOverlay.style.display = "none";    // spinner pasti berhenti
+        btnMulai.disabled = false;
+        sedangKirim = false;
+    }
 }
 
-function kumpulkan(){
-    let benar=0;
-    DATA_SOAL.forEach((s,i)=>{
-        const j=document.querySelector(`input[name=soal${i}]:checked`);
-        if(j && j.value===s.kunci) benar++;
+/* ================= KUMPULKAN ================= */
+function kumpulkan() {
+    let benar = 0;
+    DATA_SOAL.forEach((s, i) => {
+        const j = document.querySelector(`input[name=soal${i}]:checked`);
+        if (j && j.value === String(s.kunci).trim().toUpperCase()) benar++;
     });
 
-    USER.nilai = Math.round((benar/DATA_SOAL.length)*100);
-    fetch(WEBAPP+"?action=simpannilai",{method:"POST",body:JSON.stringify(USER)});
+    USER.nilai = Math.round((benar / DATA_SOAL.length) * 100);
+    postKeGAS("simpannilai", USER).catch(err => console.error("Gagal simpan nilai:", err));
 
     kuisBox.classList.add("hidden");
     hasilBox.classList.remove("hidden");
-    tampilNilai.innerHTML=`Nilai Anda: <b>${USER.nilai}</b>`;
+    tampilNilai.innerHTML = `Nilai Anda: <b>${USER.nilai}</b>`;
 
     btnCetak.classList.add("hidden");
     btnUlang.classList.add("hidden");
 
-    USER.nilai>=70 ? btnCetak.classList.remove("hidden") : btnUlang.classList.remove("hidden");
+    if (USER.nilai >= NILAI_LULUS) btnCetak.classList.remove("hidden");
+    else btnUlang.classList.remove("hidden");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function ulangKuis(){
+/* ================= ULANG ================= */
+function ulangKuis() {
     hasilBox.classList.add("hidden");
-    document.querySelectorAll("input[type=radio]").forEach(r=>r.checked=false);
+    document.querySelectorAll("input[type=radio]").forEach(r => r.checked = false);
     kuisBox.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/* ================= SERTIFIKAT ================= */
 function generateNoSertifikat() {
     const now = new Date();
     const pad = n => n.toString().padStart(2, "0");
 
-    const tanggal =
-        now.getFullYear() +
-        pad(now.getMonth() + 1) +
-        pad(now.getDate());
-
-    const jam =
-        pad(now.getHours()) +
-        pad(now.getMinutes()) +
-        pad(now.getSeconds());
-
+    const tanggal = now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate());
+    const jam = pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
     const random5 = Math.floor(10000 + Math.random() * 90000);
 
     return `SSI/HCC/${tanggal}/${jam}/${random5}`;
@@ -272,22 +688,21 @@ function generateNoSertifikat() {
 
 function getTemaPelatihan() {
     const el = document.querySelector("h5.text-muted");
-    return el
-        ? el.innerText.trim()
-        : "Program Pelatihan PT SSI";
+    return el ? el.innerText.trim() : "Program Pelatihan PT SSI";
 }
-
 
 function cetakSertifikat() {
 
-const noSertifikat = generateNoSertifikat();
-const temaPelatihan = getTemaPelatihan();
+    const noSertifikat = generateNoSertifikat();
+    const temaPelatihan = getTemaPelatihan();
+    const baseUrl = new URL(".", location.href).href; // supaya logo.png & ttd.png ketemu di jendela baru
 
-const cert = `
+    const cert = `
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<base href="${baseUrl}">
 <title>Sertifikat Kelulusan</title>
 
 <style>
@@ -303,14 +718,15 @@ body {
 }
 
 .certificate {
-    width: 290mm; 
-    height: 195mm; 
+    width: 290mm;
+    height: 195mm;
     padding: 20px;
     background: #fff;
     border: 18px solid #d4af37;
     outline: 6px double #b8963d;
     text-align: center;
     position: relative;
+    box-sizing: border-box;
 }
 
 .no-sertifikat {
@@ -339,7 +755,6 @@ body {
     position: absolute;
     top: 25px;
     left: 25px;
-    
 }
 
 .logo img {
@@ -381,6 +796,11 @@ body {
     font-size: 14px;
     color: #666;
 }
+
+@media print {
+    body { background: #fff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 </style>
 </head>
 
@@ -389,7 +809,7 @@ body {
 <div class="certificate">
 
     <div class="logo">
-     <img src="logo.png" alt="PT SSI">
+        <img src="logo.png" alt="PT SSI">
     </div>
 
     <div class="no-sertifikat">
@@ -397,27 +817,29 @@ body {
     </div>
 
     <div class="title">SERTIFIKAT KELULUSAN</div>
-    <div class="subtitle">${temaPelatihan} </div>
+    <div class="subtitle">${esc(temaPelatihan)}</div>
 
     <div class="line"></div>
 
     <div class="info">Dengan ini menyatakan bahwa:</div>
 
-    <div class="name">${USER.nama}</div>
+    <div class="name">${esc(USER.nama)}</div>
 
     <div class="info">
-        NPP : <b>${USER.npp}</b><br>
-        Region : <b>${USER.region}</b><br>
-        Jabatan : <b>${USER.jabatan}</b>
+        NPP : <b>${esc(USER.npp)}</b><br>
+        Region : <b>${esc(USER.region)}</b><br>
+        Jabatan : <b>${esc(USER.jabatan)}</b>
     </div>
 
     <div class="score">
         Dinyatakan <b>LULUS</b> dengan nilai akhir<br>
-        <span>${USER.nilai}</span>
+        <span>${esc(USER.nilai)}</span>
     </div>
+
     <div>
-        <img src="ttd.png" alt="TTD GM HCC">
+        <img src="ttd.png" alt="TTD GM HCC" style="height:70px;">
     </div>
+
     <div class="footer">
         Dokumen ini dicetak otomatis oleh Sistem Pelatihan Online PT SSI
     </div>
@@ -428,19 +850,103 @@ body {
 </html>
 `;
 
-const win = window.open("", "_blank");
-win.document.write(cert);
-win.document.close();
-win.focus();
-win.onload = () => {
-    setTimeout(() => {
-        win.print();
-    }, 800);
-};
+    const win = window.open("", "_blank");
+    if (!win) {
+        alert("Pop-up diblokir browser. Izinkan pop-up untuk halaman ini lalu klik Cetak Sertifikat lagi.");
+        return;
+    }
+    win.document.write(cert);
+    win.document.close();
+    win.focus();
+    win.onload = () => {
+        setTimeout(() => win.print(), 800);
+    };
 }
-
 </script>
 
+<!-- ================= TAMBAHAN UI (tidak mengubah logika di atas) ================= -->
+<script>
+(function(){
+    const stepEls = Array.from(document.querySelectorAll("#stepper .step"));
+    const barEls  = Array.from(document.querySelectorAll("#stepper .bar"));
+    const progBar = document.getElementById("progressBar");
+    const progTxt = document.getElementById("progressText");
+
+    /* --- Stepper: mengikuti kelas "hidden" pada kotak yang sudah ada --- */
+    function setStep(n){
+        stepEls.forEach((s,i)=>{
+            s.classList.toggle("active", i===n);
+            s.classList.toggle("done",   i<n);
+        });
+        barEls.forEach((b,i)=> b.classList.toggle("fill", i<n));
+    }
+    function syncStep(){
+        if(!hasilBox.classList.contains("hidden")) setStep(2);
+        else if(!kuisBox.classList.contains("hidden")) setStep(1);
+        else setStep(0);
+        updateProgress();
+    }
+
+    /* --- Progress jawaban --- */
+    function updateProgress(){
+        const total = document.querySelectorAll("#listSoal .soal-box").length;
+        let done = 0;
+        for(let i=0;i<total;i++){
+            if(document.querySelector('input[name="soal'+i+'"]:checked')) done++;
+        }
+        progTxt.textContent = done + " / " + total + " terjawab";
+        progBar.style.width = (total ? (done/total*100) : 0) + "%";
+    }
+
+    /* --- Hasil: ring nilai + status --- */
+    const ring      = document.getElementById("scoreRing");
+    const ringNum   = document.getElementById("ringNum");
+    const stIcon    = document.getElementById("statusIcon");
+    const stJudul   = document.getElementById("statusJudul");
+    const stDesk    = document.getElementById("statusDesk");
+    let raf = null;
+
+    function tampilkanHasil(){
+        const m = (tampilNilai.textContent || "").match(/\d+/);
+        if(!m) return;
+        const n = parseInt(m[0], 10);
+        const lulus = n >= NILAI_LULUS;
+
+        hasilBox.classList.toggle("lulus", lulus);
+        hasilBox.classList.toggle("gagal", !lulus);
+
+        stIcon.innerHTML  = lulus ? '<i class="bi bi-trophy-fill"></i>' : '<i class="bi bi-emoji-neutral-fill"></i>';
+        stJudul.textContent = lulus ? "Selamat, Anda Lulus!" : "Belum Lulus";
+        stDesk.textContent  = lulus
+            ? "Anda berhasil menyelesaikan post test. Silakan cetak sertifikat kelulusan Anda."
+            : "Nilai minimal kelulusan adalah " + NILAI_LULUS + ". Pelajari kembali materi, lalu ulangi post test.";
+
+        // animasi hitung naik
+        cancelAnimationFrame(raf);
+        const t0 = performance.now(), dur = 900;
+        (function frame(t){
+            const k = Math.min(1,(t-t0)/dur);
+            const v = Math.round(n * (1 - Math.pow(1-k,3)));
+            ringNum.textContent = v;
+            ring.style.setProperty("--p", v);
+            if(k<1) raf = requestAnimationFrame(frame);
+        })(t0);
+    }
+
+    listSoal.addEventListener("change", updateProgress);
+    new MutationObserver(updateProgress).observe(listSoal,{childList:true});
+    new MutationObserver(tampilkanHasil).observe(tampilNilai,{childList:true,characterData:true,subtree:true});
+    const obs = new MutationObserver(syncStep);
+    [formPeserta,kuisBox,hasilBox].forEach(el=>obs.observe(el,{attributes:true,attributeFilter:["class"]}));
+
+    /* Enter di kolom form = mulai test */
+    formPeserta.addEventListener("keydown", e=>{
+        if(e.key==="Enter" && e.target.tagName==="INPUT") btnMulai.click();
+    });
+
+    syncStep();
+})();
+</script>
 
 </body>
 </html>
