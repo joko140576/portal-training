@@ -1,0 +1,141 @@
+/**
+ * ALBUM FOTO PREMIUM - Backend Google Apps Script
+ * 1) Jalankan fungsi setup() satu kali.
+ * 2) Deploy > New deployment > Web app.
+ */
+const NAMA_FOLDER = 'Album Foto Premium';
+const NAMA_SUBFOLDER = 'Foto';
+const NAMA_SPREADSHEET = 'Data Album';
+const NAMA_SHEET = 'Album';
+const HEADER = ['ID', 'Waktu Input', 'Judul', 'Tanggal', 'Keterangan', 'File ID', 'Lebar', 'Tinggi'];
+const MAKS_BYTE = 8 * 1024 * 1024;
+
+/* ---------- SETUP (jalankan sekali) ---------- */
+function setup() {
+  const props = PropertiesService.getScriptProperties();
+
+  if (!props.getProperty('SHEET_ID')) {
+    const root = DriveApp.createFolder(NAMA_FOLDER);
+    const foto = root.createFolder(NAMA_SUBFOLDER);
+    const ss = SpreadsheetApp.create(NAMA_SPREADSHEET);
+    DriveApp.getFileById(ss.getId()).moveTo(root);
+
+    const sheet = ss.getSheets()[0].setName(NAMA_SHEET);
+    sheet.getRange(1, 1, 1, HEADER.length).setValues([HEADER])
+      .setFontWeight('bold').setBackground('#1f1b16').setFontColor('#e9c987');
+    sheet.setFrozenRows(1);
+    sheet.getRange('D:D').setNumberFormat('@'); // tanggal disimpan sebagai teks
+    sheet.setColumnWidths(1, HEADER.length, 170);
+
+    props.setProperties({ ROOT_ID: root.getId(), FOTO_ID: foto.getId(), SHEET_ID: ss.getId() });
+  }
+
+  if (!props.getProperty('KODE_UPLOAD')) {
+    props.setProperty('KODE_UPLOAD', String(Math.floor(100000 + Math.random() * 900000)));
+  }
+
+  Logger.log('Folder Drive : ' + DriveApp.getFolderById(props.getProperty('ROOT_ID')).getUrl());
+  Logger.log('Spreadsheet  : ' + SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getUrl());
+  Logger.log('KODE UPLOAD  : ' + props.getProperty('KODE_UPLOAD'));
+}
+
+/* ---------- WEB APP ---------- */
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'list') {
+    return json_(jalankan_(getData));
+  }
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('Album Kenangan')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+// Dipakai hanya jika index.html di-hosting di luar Apps Script
+function doPost(e) {
+  return json_(jalankan_(function () {
+    return simpanFoto(JSON.parse(e.postData.contents));
+  }));
+}
+
+function jalankan_(fn) {
+  try { return { ok: true, data: fn() }; }
+  catch (err) { return { ok: false, error: err.message }; }
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- DATA ---------- */
+function getSheet_() {
+  const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  if (!id) throw new Error('Belum di-setup. Jalankan fungsi setup() dulu.');
+  return SpreadsheetApp.openById(id).getSheetByName(NAMA_SHEET);
+}
+
+function getData() {
+  const sheet = getSheet_();
+  const last = sheet.getLastRow();
+  if (last < 2) return [];
+  const tz = sheet.getParent().getSpreadsheetTimeZone();
+
+  return sheet.getRange(2, 1, last - 1, HEADER.length).getValues()
+    .filter(function (r) { return r[0] && r[5]; })
+    .map(function (r) {
+      return {
+        id: String(r[0]),
+        judul: String(r[2]),
+        tanggal: r[3] instanceof Date ? Utilities.formatDate(r[3], tz, 'yyyy-MM-dd') : String(r[3]),
+        keterangan: String(r[4]),
+        fileId: String(r[5]),
+        lebar: Number(r[6]) || 0,
+        tinggi: Number(r[7]) || 0
+      };
+    });
+}
+
+function simpanFoto(p) {
+  const props = PropertiesService.getScriptProperties();
+  if (!p || String(p.kode) !== props.getProperty('KODE_UPLOAD')) throw new Error('Kode upload salah.');
+
+  const judul = String(p.judul || '').trim().slice(0, 100);
+  const tanggal = String(p.tanggal || '');
+  const keterangan = String(p.keterangan || '').trim().slice(0, 500);
+  if (!judul) throw new Error('Judul wajib diisi.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) throw new Error('Tanggal tidak valid.');
+
+  const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(p.foto || '');
+  if (!m) throw new Error('File foto tidak valid.');
+  const bytes = Utilities.base64Decode(m[2]);
+  if (bytes.length > MAKS_BYTE) throw new Error('Ukuran foto terlalu besar.');
+
+  const id = Utilities.getUuid();
+  const file = DriveApp.getFolderById(props.getProperty('FOTO_ID'))
+    .createFile(Utilities.newBlob(bytes, m[1], tanggal + '_' + id.slice(0, 8) + '.jpg'));
+
+  try {
+    // Wajib agar foto bisa tampil di website
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+    const lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      getSheet_().appendRow([id, new Date(), aman_(judul), tanggal, aman_(keterangan),
+        file.getId(), Number(p.lebar) || 0, Number(p.tinggi) || 0]);
+      SpreadsheetApp.flush();
+    } finally {
+      lock.releaseLock();
+    }
+  } catch (err) {
+    file.setTrashed(true); // jangan tinggalkan file tanpa data
+    throw err;
+  }
+
+  return { id: id, judul: judul, tanggal: tanggal, keterangan: keterangan,
+           fileId: file.getId(), lebar: Number(p.lebar) || 0, tinggi: Number(p.tinggi) || 0 };
+}
+
+// Cegah teks dibaca sebagai rumus di spreadsheet
+function aman_(s) {
+  return /^[=+\-@']/.test(s) ? "'" + s : s;
+}
