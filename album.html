@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Album Kenangan</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf5;--card:#fff;--gold:#c2255c;--gold2:#e8590c;--line:rgba(214,51,108,.18);--muted:#64607a}
+body{background:var(--bg);font-family:Inter,sans-serif;color:#2b2540;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vw 45vh at 10% 0%,rgba(255,179,71,.30),transparent 70%),
+             radial-gradient(50vw 45vh at 100% 25%,rgba(77,171,247,.24),transparent 70%)}
+h1,h2,h3,.brand{font-family:"Playfair Display",serif}
+.gold{background:linear-gradient(100deg,#7048e8,#d6336c,#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.navbar{background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-size:1.35rem;font-weight:800;border:0;background:none;color:inherit}
+.btn-gold{background:linear-gradient(120deg,#d6336c,#e8590c);color:#fff;font-weight:600;border:0;border-radius:50px;padding:.55rem 1.3rem}
+.btn-gold:hover,.btn-gold:focus{color:#fff;filter:brightness(1.08);background:linear-gradient(120deg,#d6336c,#e8590c)}
+.btn-gold:disabled{color:#fff;background:var(--gold2)}
+.nav-btn{background:none;border:0;color:var(--muted);padding:.5rem 1rem;font-weight:500}
+.nav-btn:hover{color:var(--gold)}
+
+.hero{padding-top:8rem;padding-bottom:2rem;text-align:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;line-height:1.1}
+.hero p{color:var(--muted)}
+.search{max-width:620px;margin:1.8rem auto 1rem;position:relative}
+.search i{position:absolute;left:1.3rem;top:50%;transform:translateY(-50%);color:var(--gold)}
+.search input{background:#fff;border:1px solid var(--line);border-radius:50px;padding:1rem 1.2rem 1rem 3.2rem;color:#2b2540;box-shadow:0 10px 30px rgba(214,51,108,.10)}
+.search input:focus{background:#fff;color:#2b2540;border-color:var(--gold);box-shadow:0 0 0 4px rgba(214,51,108,.15)}
+.chip{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:50px;padding:.35rem 1rem;font-size:.85rem}
+.chip.active{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
+.sort{width:auto;border-radius:50px;background-color:var(--card);border-color:var(--line);font-size:.85rem}
+
+.photo-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;height:100%;box-shadow:0 8px 24px rgba(75,50,100,.09);
+  cursor:pointer;opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s,box-shadow .35s,border-color .35s}
+.photo-card.show{opacity:1;transform:none}
+.photo-card.show:hover,.photo-card.show:focus-visible{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 22px 45px rgba(214,51,108,.20);outline:none}
+.frame{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f6f1fa}
+.frame .blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(1.15);opacity:.55;transform:scale(1.2)}
+.frame .main{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .6s}
+.photo-card:hover .main{transform:scale(1.05)}
+.badge-ori{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.9);font-weight:600;backdrop-filter:blur(8px);border-radius:50px;padding:.25rem .7rem;font-size:.72rem;color:var(--gold)}
+.info{padding:1.1rem 1.25rem 1.35rem}
+.info h3{font-size:1.25rem;margin-bottom:.35rem;overflow-wrap:anywhere}
+.date{color:var(--gold);font-size:.8rem;margin-bottom:.6rem}
+.desc{color:var(--muted);font-size:.9rem;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+
+.skeleton{border-radius:18px;height:340px;background:linear-gradient(100deg,#f4eef7 30%,#fff 50%,#f4eef7 70%);background-size:200% 100%;animation:shine 1.3s infinite linear}
+@keyframes shine{to{background-position:-200% 0}}
+
+.modal-content{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.form-control:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,51,108,.15)}
+.drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:1.6rem;text-align:center;cursor:pointer;color:var(--muted)}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--gold);background:rgba(214,51,108,.06)}
+.drop img{max-height:220px;max-width:100%;border-radius:10px}
+
+#viewer{position:fixed;inset:0;z-index:2000;background:rgba(255,250,245,.98);display:none;flex-direction:column;align-items:center;justify-content:center;padding:3.8rem 1rem 1.5rem}
+#viewer.open{display:flex}
+#vImg{max-width:100%;max-height:68vh;border-radius:10px;box-shadow:0 20px 60px rgba(75,50,100,.28)}
+#viewer .cap{text-align:center;max-width:720px;margin-top:1rem;max-height:22vh;overflow:auto;overflow-wrap:anywhere}
+.vbtn{position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--gold);box-shadow:0 4px 14px rgba(75,50,100,.18)}
+#vClose{top:14px;right:14px}#vPlay{top:14px;right:70px}#vPrev{left:12px;top:45%}#vNext{right:12px;top:45%}
+.toast-container{z-index:3000}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md fixed-top">
+  <div class="container">
+    <button class="brand" id="home" type="button"><i class="bi bi-camera2 me-2" style="color:var(--gold)"></i><span class="gold">Album Kenangan</span></button>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse justify-content-end" id="menu">
+      <button class="nav-btn" id="navGaleri" type="button"><i class="bi bi-grid me-1"></i>Galeri</button>
+      <button class="btn btn-gold ms-md-2" type="button" data-bs-toggle="modal" data-bs-target="#formModal"><i class="bi bi-plus-lg me-1"></i>Isi Album</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container">
+  <h1>Setiap foto<br><em class="gold">punya cerita</em></h1>
+  <p id="stats">Memuat album…</p>
+  <div class="search">
+    <i class="bi bi-search"></i>
+    <input type="search" id="q" class="form-control" placeholder="Cari judul, tanggal, atau keterangan…" aria-label="Pencarian">
+  </div>
+  <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+    <button class="chip active" data-f="all" type="button">Semua</button>
+    <button class="chip" data-f="landscape" type="button">Landscape</button>
+    <button class="chip" data-f="portrait" type="button">Portrait</button>
+    <select id="sort" class="form-select form-select-sm sort" aria-label="Urutkan">
+      <option value="desc">Terbaru</option>
+      <option value="asc">Terlama</option>
+    </select>
+  </div>
+</header>
+
+<main class="container py-4" id="galeri">
+  <div class="alert alert-warning d-none" id="demoNote">Mode demo: data contoh, belum tersambung ke Google Spreadsheet.</div>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="grid"></div>
+  <div class="text-center py-5 d-none" id="empty">
+    <i class="bi bi-images display-3" style="color:var(--gold2)"></i>
+    <p class="mt-3 text-secondary" id="emptyText"></p>
+  </div>
+</main>
+
+<footer class="text-center py-4 small text-secondary">Album Kenangan</footer>
+
+<div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <form class="modal-content" id="form">
+      <div class="modal-header border-0">
+        <h2 class="modal-title fs-4 gold" id="formTitle">Tambah Kenangan</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body">
+        <label class="drop mb-3" id="drop">
+          <input type="file" id="file" accept="image/*" class="visually-hidden">
+          <span id="dropText"><i class="bi bi-cloud-arrow-up fs-1 d-block" style="color:var(--gold)"></i>Upload foto: klik atau seret ke sini</span>
+          <img id="preview" class="d-none" alt="Pratinjau">
+        </label>
+        <div class="mb-3">
+          <label class="form-label" for="judul">Tema / Judul</label>
+          <input class="form-control" id="judul" maxlength="100" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="tanggal">Tanggal</label>
+          <input class="form-control" type="date" id="tanggal" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="ket">Keterangan lain</label>
+          <textarea class="form-control" id="ket" rows="3" maxlength="500"></textarea>
+        </div>
+        <div>
+          <label class="form-label" for="kode">Kode upload</label>
+          <input class="form-control" type="password" id="kode" inputmode="numeric" autocomplete="off" required>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="submit" class="btn btn-gold w-100" id="save">Simpan ke Album</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Tampilan foto">
+  <button class="vbtn" id="vPlay" type="button" aria-label="Slideshow"><i class="bi bi-play-fill"></i></button>
+  <button class="vbtn" id="vClose" type="button" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+  <button class="vbtn" id="vPrev" type="button" aria-label="Sebelumnya"><i class="bi bi-chevron-left"></i></button>
+  <button class="vbtn" id="vNext" type="button" aria-label="Berikutnya"><i class="bi bi-chevron-right"></i></button>
+  <img id="vImg" alt="">
+  <div class="cap"><h2 class="gold fs-3 mb-1" id="vJudul"></h2><div class="date" id="vTgl"></div><p class="text-secondary" id="vKet"></p></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast align-items-center border-0" id="toast" role="status">
+    <div class="d-flex"><div class="toast-body" id="toastMsg"></div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* Kosongkan jika index.html dipasang di dalam Apps Script.
+   Jika di-hosting sendiri (Netlify, GitHub Pages), isi dengan URL Web App (.../exec). */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwgzzd1Nf867_Yd1My5NDMB_vFx1aLcsMsrpEDrEGIuFnlyJvy9UpmQKsJAgtMBujrVnQ/exec';
+
+const $ = id => document.getElementById(id);
+const IN_GAS = typeof google !== 'undefined' && !!(google.script && google.script.run);
+const DEMO = !IN_GAS && !API_URL;
+let data = [], shown = [], filter = 'all', idx = 0, timer = null, fotoSiap = null;
+
+/* ---------- KOMUNIKASI DENGAN SERVER ---------- */
+function gas(fn, arg) {
+  return new Promise((ok, fail) => {
+    const run = google.script.run.withSuccessHandler(ok).withFailureHandler(fail);
+    arg === undefined ? run[fn]() : run[fn](arg);
+  });
+}
+async function api(url, opt) {
+  const r = await (await fetch(url, opt)).json();
+  if (!r.ok) throw new Error(r.error);
+  return r.data;
+}
+const ambilData = () => DEMO ? Promise.resolve(contoh())
+  : IN_GAS ? gas('getData') : api(API_URL + '?action=list');
+const kirimData = p => DEMO ? Promise.resolve(Object.assign({ id: String(Date.now()), src: p.foto }, p))
+  : IN_GAS ? gas('simpanFoto', p)
+  : api(API_URL, { method: 'POST', body: JSON.stringify(p) });
+
+/* ---------- UTILITAS ---------- */
+const imgUrl = (d, w) => d.src || 'https:' + '//drive.google.com/thumbnail?id=' + encodeURIComponent(d.fileId) + '&sz=w' + w;
+const isPortrait = d => d.tinggi > d.lebar;
+const fmtTgl = t => {
+  const d = new Date(t + 'T00:00:00');
+  return isNaN(d) ? t : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text; // aman dari injeksi HTML
+  return e;
+}
+function toast(msg, ok) {
+  $('toast').className = 'toast align-items-center border-0 text-bg-' + (ok ? 'success' : 'danger');
+  $('toastMsg').textContent = msg;
+  bootstrap.Toast.getOrCreateInstance($('toast'), { delay: 4500 }).show();
+}
+
+/* ---------- GALERI ---------- */
+const observer = new IntersectionObserver(list => list.forEach(x => {
+  if (x.isIntersecting) { x.target.classList.add('show'); observer.unobserve(x.target); }
+}), { threshold: .08 });
+
+function render() {
+  const kata = $('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const arah = $('sort').value === 'asc' ? 1 : -1;
+  shown = data.filter(d => {
+    const teks = [d.judul, d.keterangan, d.tanggal, fmtTgl(d.tanggal)].join(' ').toLowerCase();
+    const cocok = filter === 'all' || (filter === 'portrait') === isPortrait(d);
+    return cocok && kata.every(k => teks.includes(k));
+  }).sort((a, b) => arah * a.tanggal.localeCompare(b.tanggal));
+
+  $('grid').replaceChildren(...shown.map((d, i) => {
+    const col = el('div', 'col'), card = el('article', 'photo-card');
+    card.tabIndex = 0;
+    card.style.transitionDelay = (i % 3) * 90 + 'ms';
+
+    const frame = el('div', 'frame'), bg = el('img', 'blur'), img = el('img', 'main');
+    bg.src = img.src = imgUrl(d, 800);
+    bg.alt = ''; img.alt = d.judul; bg.loading = img.loading = 'lazy';
+    frame.append(bg, img, el('span', 'badge-ori', isPortrait(d) ? 'Portrait' : 'Landscape'));
+
+    const info = el('div', 'info'), date = el('div', 'date');
+    date.append(el('i', 'bi bi-calendar3 me-2'), fmtTgl(d.tanggal));
+    info.append(el('h3', '', d.judul), date, el('p', 'desc', d.keterangan));
+
+    card.append(frame, info);
+    card.onclick = () => buka(i);
+    card.onkeydown = e => { if (e.key === 'Enter') buka(i); };
+    col.append(card);
+    observer.observe(card);
+    return col;
+  }));
+
+  $('empty').classList.toggle('d-none', shown.length > 0);
+  $('emptyText').textContent = data.length ? 'Tidak ada foto yang cocok.' : 'Album masih kosong. Klik "Isi Album" untuk mulai.';
+  $('stats').textContent = data.length + ' kenangan tersimpan' + (shown.length !== data.length ? ' · ' + shown.length + ' ditampilkan' : '');
+}
+
+async function muat() {
+  $('demoNote').classList.toggle('d-none', !DEMO);
+  $('grid').innerHTML = '<div class="col"><div class="skeleton"></div></div>'.repeat(3);
+  try { data = await ambilData(); render(); }
+  catch (e) {
+    $('grid').replaceChildren();
+    $('stats').textContent = 'Gagal memuat album';
+    toast(e.message || 'Tidak bisa terhubung ke server.');
+  }
+}
+
+/* ---------- LIGHTBOX & SLIDESHOW ---------- */
+function buka(i) {
+  if (!shown.length) return;
+  idx = (i + shown.length) % shown.length;
+  const d = shown[idx];
+  $('vImg').src = imgUrl(d, 1920); $('vImg').alt = d.judul;
+  $('vJudul').textContent = d.judul;
+  $('vTgl').textContent = fmtTgl(d.tanggal) + '  ·  ' + (idx + 1) + '/' + shown.length;
+  $('vKet').textContent = d.keterangan;
+  $('viewer').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function stop() {
+  clearInterval(timer); timer = null;
+  $('vPlay').innerHTML = '<i class="bi bi-play-fill"></i>';
+}
+function tutup() { stop(); $('viewer').classList.remove('open'); document.body.style.overflow = ''; }
+$('vClose').onclick = tutup;
+$('vPrev').onclick = () => buka(idx - 1);
+$('vNext').onclick = () => buka(idx + 1);
+$('vPlay').onclick = () => {
+  if (timer) return stop();
+  timer = setInterval(() => buka(idx + 1), 3500);
+  $('vPlay').innerHTML = '<i class="bi bi-pause-fill"></i>';
+};
+document.addEventListener('keydown', e => {
+  if (!$('viewer').classList.contains('open')) return;
+  if (e.key === 'Escape') tutup();
+  if (e.key === 'ArrowLeft') buka(idx - 1);
+  if (e.key === 'ArrowRight') buka(idx + 1);
+});
+let sentuhX = 0;
+$('viewer').addEventListener('touchstart', e => sentuhX = e.touches[0].clientX, { passive: true });
+$('viewer').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sentuhX;
+  if (Math.abs(dx) > 60) buka(idx + (dx < 0 ? 1 : -1));
+});
+
+/* ---------- FORM UPLOAD ---------- */
+// Foto diperkecil di browser (maks 1920px) agar upload cepat
+function kompres(file) {
+  return new Promise((ok, fail) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1920 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok({ foto: c.toDataURL('image/jpeg', .85), lebar: c.width, tinggi: c.height });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fail(new Error('Format foto tidak didukung. Gunakan JPG, PNG, atau WEBP.')); };
+    img.src = url;
+  });
+}
+function resetPreview() {
+  fotoSiap = null;
+  $('preview').classList.add('d-none');
+  $('dropText').classList.remove('d-none');
+}
+async function pilih(file) {
+  resetPreview();
+  if (!file) return;
+  try {
+    fotoSiap = await kompres(file);
+    $('preview').src = fotoSiap.foto;
+    $('preview').classList.remove('d-none');
+    $('dropText').classList.add('d-none');
+  } catch (e) { toast(e.message); }
+}
+$('file').onchange = e => pilih(e.target.files[0]);
+['dragenter', 'dragover'].forEach(n => $('drop').addEventListener(n, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(n => $('drop').addEventListener(n, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => pilih(e.dataTransfer.files[0]));
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  if (!fotoSiap) return toast('Pilih foto terlebih dahulu.');
+  const btn = $('save');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Mengunggah…';
+  try {
+    const baru = await kirimData(Object.assign({
+      judul: $('judul').value.trim(), tanggal: $('tanggal').value,
+      keterangan: $('ket').value.trim(), kode: $('kode').value.trim()
+    }, fotoSiap));
+    data.push(baru); render();
+    $('form').reset(); resetPreview();
+    bootstrap.Modal.getInstance($('formModal')).hide();
+    toast('Foto berhasil disimpan.', true);
+  } catch (err) {
+    toast(err.message || 'Gagal menyimpan.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Simpan ke Album';
+  }
+};
+
+/* ---------- KONTROL ---------- */
+$('q').oninput = render;
+$('sort').onchange = render;
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b));
+  filter = b.dataset.f; render();
+});
+$('home').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+$('navGaleri').onclick = () => $('galeri').scrollIntoView({ behavior: 'smooth' });
+
+/* ---------- DATA CONTOH (hanya mode demo) ---------- */
+function contoh() {
+  const buat = (w, h, a, b) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, a); g.addColorStop(1, b);
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = 'rgba(255,240,200,.85)'; x.beginPath(); x.arc(w * .7, h * .3, w * .08, 0, 7); x.fill();
+    x.fillStyle = 'rgba(10,8,12,.6)'; x.beginPath(); x.moveTo(0, h);
+    x.lineTo(w * .35, h * .55); x.lineTo(w * .55, h * .75); x.lineTo(w * .75, h * .6); x.lineTo(w, h); x.fill();
+    return c.toDataURL('image/jpeg', .85);
+  };
+  return [
+    ['Senja di Pantai', '2026-07-12', 'Liburan keluarga, langit jingga sebelum pulang.', 1200, 800, '#f08a4b', '#4a2350'],
+    ['Pendakian Pagi', '2026-05-03', 'Sampai puncak tepat saat matahari terbit.', 800, 1200, '#5c8fd6', '#f2b680'],
+    ['Malam Tahun Baru', '2025-12-31', 'Berkumpul bersama sahabat.', 1200, 800, '#12163a', '#7b3f8c']
+  ].map((r, i) => ({ id: String(i), judul: r[0], tanggal: r[1], keterangan: r[2], lebar: r[3], tinggi: r[4], src: buat(r[3], r[4], r[5], r[6]) }));
+}
+
+muat();
+</script>
+</body>
+</html>
