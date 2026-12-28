@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Learning ISO 27001, UU PDP, dan SMAP</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10294a;--blue:#1d5fbf;--bg:#eef2f7;--card:#fff;--ink:#17202e;--red:#b3261e;--gold:#b8892b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",sans-serif;user-select:none}
+input,select{user-select:text}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header b{font:800 1.15rem Archivo,sans-serif}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+nav span{padding:2px 12px;border-bottom:3px solid #ffffff33;font-size:.9rem;opacity:.6}
+nav span.on{border-color:#ffc247;opacity:1}
+main{max-width:860px;margin:auto;padding:20px}
+section{display:none;background:var(--card);border-radius:6px;padding:26px}
+section.on{display:block}
+h1,h2{font-family:Archivo,sans-serif;color:var(--navy);line-height:1.2;margin-top:0}
+h1{font-size:clamp(1.7rem,5vw,2.6rem)}
+button,.btn{font:600 1rem "Source Sans 3",sans-serif;background:var(--blue);color:#fff;border:0;border-radius:4px;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.alt{background:#5b6778}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+.warn{border:3px solid var(--red);background:#fdecea;padding:22px;text-align:center}
+.warn h2{color:var(--red)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{background:#dde4ee;color:var(--navy);flex:1}
+.tabs button.on{background:var(--navy);color:#fff}
+.video{aspect-ratio:16/9;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center}
+.video iframe{width:100%;height:100%;border:0}
+label{display:block;font-weight:600;margin-top:12px}
+input:not([type]),select{width:100%;padding:10px;font:inherit;border:1px solid #aab5c5;border-radius:4px}
+fieldset{border:0;border-bottom:1px solid #d5dce6;margin:0;padding:14px 0}
+legend{font-weight:600;float:left;width:100%}
+fieldset label{font-weight:400;margin:4px 0;clear:both}
+#cert{container-type:inline-size;width:100%;aspect-ratio:297/210;background:#fff;border:6px double var(--gold);margin-top:18px;position:relative;text-align:center;overflow:hidden}
+#cert .in{position:absolute;inset:4cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:1.9cqw;line-height:1.4}
+#cert h3{font:800 4.6cqw Archivo,sans-serif;color:var(--navy);margin:0}
+#cert .name{font:800 4cqw Archivo,sans-serif;border-bottom:2px solid var(--gold);padding:0 3cqw}
+#logo{height:9cqw}
+#ttd{height:8cqw;display:block;margin:auto}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+ header,.noprint{display:none!important}
+ main{max-width:none;padding:0}
+ section{padding:0}
+ #cert{width:270mm;margin:0 auto}
+}
+
+#cert{
+ border:0;color:#1b2a44;font-family:"Cormorant Garamond",Georgia,serif;
+ background:#fbf7ec url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2970 2100' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238a6415'/><stop offset='.25' stop-color='%23f6df96'/><stop offset='.5' stop-color='%23b8892b'/><stop offset='.75' stop-color='%23fff0b8'/><stop offset='1' stop-color='%238a6415'/></linearGradient><radialGradient id='b'><stop offset='.3' stop-color='%23ffffff'/><stop offset='1' stop-color='%23f3ead2'/></radialGradient><pattern id='p' width='60' height='60' patternUnits='userSpaceOnUse'><path d='M0 30Q15 0 30 30T60 30M30 0Q60 15 30 30T30 60' fill='none' stroke='%23b8892b' stroke-opacity='.11' stroke-width='2'/></pattern></defs><rect width='2970' height='2100' fill='url(%23b)'/><rect width='2970' height='2100' fill='url(%23p)'/><g fill='none' stroke='%23b8892b' stroke-opacity='.13' stroke-width='3'><circle cx='1485' cy='1050' r='620'/><circle cx='1485' cy='1050' r='560' stroke-dasharray='6 14'/><circle cx='1485' cy='1050' r='500'/></g><path d='M0 0H620L0 620Z' fill='%2310294a'/><path d='M2970 2100H2350L2970 1480Z' fill='%2310294a'/><g stroke='url(%23g)' fill='none'><path d='M660 0L0 660M2310 2100L2970 1440' stroke-width='34'/><path d='M720 0L0 720M2250 2100L2970 1380' stroke-width='8'/><rect x='70' y='70' width='2830' height='1960' stroke-width='26'/><rect x='115' y='115' width='2740' height='1870' stroke-width='6'/></g><g fill='url(%23g)'><path d='M2855 55l60 60-60 60-60-60zM115 1925l60 60-60 60-60-60z'/></g></svg>") center/100% 100% no-repeat;
+ box-shadow:0 8px 30px #10294a40;
+}
+#cert .in{inset:5cqw 8cqw;line-height:1.3;font-size:2cqw;font-weight:500}
+#logo{height:8cqw}
+#cert h3{font:700 4.4cqw Cinzel,serif;letter-spacing:.08em;color:#10294a}
+#cert .name{font:400 4.8cqw/1.25 "Great Vibes",cursive;color:#8a6415;border:0;padding:0 4cqw;
+ background:linear-gradient(90deg,transparent,#b8892b,transparent) bottom/100% 2px no-repeat}
+#cinfo{font-weight:700}
+#ttd{height:6.5cqw}
+#signer{display:inline-block;min-width:24cqw;border-top:1px solid #10294a;padding-top:.4cqw}
+
+/* Segel emas */
+#cert::after{
+ content:"★\A LULUS";white-space:pre;position:absolute;left:9cqw;bottom:7.5cqw;
+ width:11cqw;height:11cqw;border-radius:50%;display:grid;place-content:center;text-align:center;
+ font:700 1.7cqw/1.5 Cinzel,serif;color:#4d3608;
+ background:radial-gradient(circle,#fff0b8 0 40%,#d9b154 68%,#8a6415);
+ border:.4cqw dashed #fff3c4;outline:.5cqw solid #b8892b;box-shadow:0 .5cqw 1.4cqw #0004;
+}
+@media print{#cert{box-shadow:none}}
+
+/* Tema premium */
+body{font-family:"Plus Jakarta Sans",sans-serif;font-size:16px;background:radial-gradient(circle at 90% 0,#d5e4fb,transparent 40%),radial-gradient(circle at 0 60%,#f7ecd0,transparent 40%),#f4f6fb;background-attachment:fixed;min-height:100vh}
+h1,h2{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+header{background:linear-gradient(120deg,#081a33,#163b6d);padding:14px max(20px,calc(50% - 460px));box-shadow:0 4px 20px #081a3340}
+.ic{width:26px;height:26px;vertical-align:middle}
+nav{counter-reset:s;gap:6px;margin-top:12px}
+nav span{counter-increment:s;border:0;border-radius:30px;background:#ffffff14;padding:4px 14px 4px 5px;opacity:.65;font-size:.8rem}
+nav span::before{content:counter(s);display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#ffffff26;margin-right:7px}
+nav span:has(~span.on){opacity:1}
+nav span:has(~span.on)::before{content:"✓";background:#2e9e6b}
+nav span.on{background:#fff;color:#10294a;font-weight:700}
+nav span.on::before{background:#f5c65a}
+main{max-width:960px;padding:28px 16px}
+section{border-radius:22px;padding:clamp(18px,4vw,38px);border:1px solid #e3e8f2;box-shadow:0 20px 50px #10294a14}
+section.on{animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:linear-gradient(135deg,#081a33,#1d4f96);color:#fff;border-radius:18px;padding:clamp(20px,4vw,40px)}
+.hero>div{flex:1 1 300px}.hero h1{color:#fff}.art{width:min(280px,100%);margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.cards article{border:1px solid #e3e8f2;border-radius:16px;padding:20px;transition:.25s}
+.cards article:hover{transform:translateY(-5px);box-shadow:0 14px 30px #10294a1f}
+.cards h3{margin:10px 0 4px;color:#10294a}.cards p{margin:0;color:#5b6778;font-size:.9rem}
+.cards .ic{width:52px;height:52px;padding:11px;border-radius:14px;background:#e8f0fd;color:#1d5fbf}
+button,.btn{font-family:inherit;border-radius:12px;padding:12px 24px;background:linear-gradient(135deg,#1d5fbf,#163b8f);box-shadow:0 6px 16px #1d5fbf40;transition:.2s}
+button:hover:enabled{transform:translateY(-2px);filter:brightness(1.1)}
+button.alt{background:#eef1f7;color:#10294a;box-shadow:none}
+.hero button{background:linear-gradient(135deg,#ffd97a,#d9a93a);color:#10294a}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.warn{border:1px solid #f1b6b1;border-radius:18px;background:linear-gradient(#fff5f4,#fde8e6)}
+.big{width:70px;height:70px;color:#b3261e}
+.tabs button{border-radius:12px;box-shadow:none;background:#eef1f7;padding:10px 4px}
+.tabs button.on{background:linear-gradient(135deg,#10294a,#1d5fbf)}
+.video{border-radius:18px;overflow:hidden;box-shadow:0 16px 36px #10294a30;background:linear-gradient(135deg,#081a33,#1d4f96)}
+.info{border-left:4px solid #d9a93a;background:#fbf7ec;border-radius:0 12px 12px 0;padding:14px 18px}
+#bio{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 20px}
+#bio label:first-of-type,#bio .row{grid-column:1/-1}
+#bio label{font-size:.85rem;color:#44516a}
+#bio input,#bio select{margin-top:6px;padding:14px 14px 14px 48px;border:1.5px solid transparent;border-radius:14px;background-color:#f1f4fa;background-repeat:no-repeat;background-position:14px center;background-size:22px;color:#17202e;transition:.2s}
+#bio input:focus,#bio select:focus{outline:0;background-color:#fff;border-color:#1d5fbf;box-shadow:0 0 0 4px #1d5fbf22}
+#bio :user-valid{border-color:#2e9e6b}
+.prog{position:sticky;top:0;background:#fff;padding:10px 0;z-index:2;font-weight:600}
+progress{display:block;width:100%;height:10px;accent-color:#1d5fbf}
+fieldset{border:1px solid #e3e8f2;border-radius:16px;padding:18px;margin-bottom:16px}
+fieldset label{display:flex;gap:12px;align-items:center;border:1.5px solid #e3e8f2;border-radius:12px;padding:11px 14px;margin-top:8px;cursor:pointer;transition:.15s}
+fieldset legend+label{margin-top:12px}
+fieldset label:hover{background:#f4f7fd}
+fieldset label:has(:checked){border-color:#1d5fbf;background:#e8f0fd;font-weight:600}
+@media print{body{background:#fff;min-height:0}section{border:0;box-shadow:none;padding:0;background:none}section.on{animation:none}}
+[name=nama]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22ic%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231d5fbf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M4%2021c0-4%203.600-6%208-6s8%202%208%206%22/%3E%3C/svg%3E")}
+[name=npp]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22ic%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231d5fbf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2214%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M7%2010h4M7%2014h10%22/%3E%3C/svg%3E")}
+[name=region]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22ic%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231d5fbf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s7-6%207-11a7%207%200%2010-14%200c0%205%207%2011%207%2011z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%222.500%22/%3E%3C/svg%3E")}
+[name=divisi]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22ic%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231d5fbf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M3%2020c0-6%2012-6%2012%200M16%205a3%203%200%20010%206M18%2015c2%201%203%202%203%205%22/%3E%3C/svg%3E")}
+[name=cou]{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20class%3D%22ic%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231d5fbf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2021V4h10v17M14%209h6v12M2%2021h20M8%208h2M8%2012h2M8%2016h2%22/%3E%3C/svg%3E")}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=Cormorant+Garamond:wght@500;700&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+<header><svg xmlns="http://www.w3.org/2000/svg" class="ic" viewBox="0 0 24 24" fill="none" stroke="#f5c65a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg> <b>E-Learning Kepatuhan dan Keamanan Informasi</b>
+<nav><span>Beranda</span><span>Peringatan</span><span>Materi video</span><span>Biodata</span><span>Post test</span><span>Hasil</span></nav></header>
+<main>
+
+<section>
+<div class="hero"><div><h1>Jaga informasi, lindungi data, tolak suap</h1>
+<p>Pelajari 5 materi video, kerjakan 20 soal, dan raih sertifikat Anda.</p>
+<button onclick="go(1)">Mulai belajar →</button></div><svg class="art" viewBox="0 0 300 260" aria-hidden="true"><circle cx="150" cy="130" r="122" fill="#ffffff0d"/><circle cx="150" cy="130" r="92" fill="none" stroke="#f5c65a55" stroke-dasharray="4 8"/><path d="M150 40l72 27v55c0 48-31 80-72 98-41-18-72-50-72-98V67z" fill="#1d5fbf" stroke="#f5c65a" stroke-width="4"/><rect x="120" y="118" width="60" height="48" rx="8" fill="#fff"/><path d="M132 118v-14a18 18 0 0136 0v14" fill="none" stroke="#fff" stroke-width="8"/><circle cx="150" cy="138" r="7" fill="#10294a"/><path d="M150 142v12" stroke="#10294a" stroke-width="5"/><g fill="#f5c65a"><circle cx="45" cy="70" r="7"/><circle cx="262" cy="95" r="5"/><circle cx="245" cy="212" r="8"/></g></svg></div>
+<div class="cards"><article><svg xmlns="http://www.w3.org/2000/svg" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h3>ISO 27001</h3><p>Sistem Manajemen Keamanan Informasi: menjaga kerahasiaan, keutuhan, dan ketersediaan informasi.</p></article><article><svg xmlns="http://www.w3.org/2000/svg" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-6 8-6s8 2 8 6"/></svg><h3>UU PDP</h3><p>UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p></article><article><svg xmlns="http://www.w3.org/2000/svg" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 6h14M7 21h10M5 6l-3 7h6zM19 6l-3 7h6z"/></svg><h3>SMAP</h3><p>Sistem Manajemen Anti Penyuapan berbasis ISO 37001.</p></article></div>
+</section>
+
+<section>
+<div class="warn"><svg xmlns="http://www.w3.org/2000/svg" class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><h2>Peringatan</h2>
+<p><b>Hanya untuk internal. Dilarang mengkopi dan menyebarluaskan ke pihak luar.</b></p>
+<label><input type="checkbox" onchange="agree.disabled=!this.checked"> Saya memahami dan akan mematuhinya</label></div>
+<div class="row"><button class="alt" onclick="go(0)">Kembali</button><button id="agree" disabled onclick="go(2);show(0)">Lanjut ke materi</button></div>
+</section>
+
+<section>
+<div class="tabs" id="tabs"></div>
+<h2 id="vtitle"></h2>
+<div class="video" id="video"></div>
+<p id="vdesc" class="info"></p>
+<p id="vlink"></p>
+<div class="row"><button class="alt" id="prev" onclick="show(cur-1)">Halaman sebelumnya</button><button id="next"></button></div>
+</section>
+
+<section>
+<h2>Isi biodata sebelum post test</h2>
+<p>Biodata dan nilai Anda dicatat perusahaan sebagai bukti mengikuti sosialisasi.</p>
+<form id="bio">
+<label>Nama lengkap<input name="nama" required pattern=".*\S.*" maxlength="50"></label>
+<label>NPP<input name="npp" required pattern=".*\S.*" maxlength="20"></label>
+<label>Region<select name="region" required><option value="">Pilih region</option></select></label>
+<label>Divisi<select name="divisi" required><option value="">Pilih divisi</option></select></label>
+<label>COU / tempat kerja<input name="cou" required pattern=".*\S.*" maxlength="60"></label>
+<div class="row"><button type="button" class="alt" onclick="go(2)">Kembali ke materi</button><button>Mulai post test</button></div>
+</form>
+</section>
+
+<section>
+<h2>Post test</h2><p>20 soal pilihan ganda. Nilai lulus minimal 70 (14 jawaban benar).</p>
+<form id="quiz"><div class="prog"><span id="count"></span><progress id="bar" max="20" value="0"></progress></div><div id="qs"></div><div class="row"><span></span><button>Kirim jawaban</button></div></form>
+</section>
+
+<section>
+<div class="noprint"><h2 id="rtitle"></h2><p id="rtext"></p>
+<p id="save" role="status"></p>
+<button id="resend" hidden onclick="simpan()">Kirim ulang nilai</button>
+<button id="print" onclick="window.print()">Cetak / simpan sertifikat (PDF)</button>
+<button id="retry" onclick="startQuiz()">Ulangi post test</button></div>
+<div id="cert"><div class="in">
+ <img id="logo" src="logo-ssi.png" alt="Logo SSI" onerror="this.outerHTML='<b>[logo-ssi.png]</b>'">
+ <h3>SERTIFIKAT KELULUSAN</h3>
+ <div>Diberikan kepada</div>
+ <div class="name" id="cname"></div>
+ <div id="cinfo"></div>
+ <div>atas kelulusan E-Learning ISO 27001, UU PDP, dan Sistem Manajemen Anti Penyuapan<br>dengan nilai <b id="cscore"></b> pada <span id="cdate"></span></div>
+ <div><img id="ttd" src="ttd.png" alt="Tanda tangan" onerror="this.outerHTML='<i>[ttd.png]</i>'"><b id="signer"></b><br><span id="job"></span></div>
+</div></div>
+</section>
+</main>
+
+<script>
+// ===== PENGATURAN: ubah di sini =====
+const GAS_URL = "https://script.google.com/macros/s/AKfycbznMUouItYzLhuhzJI2i4KQLW3iOsvZnIAuNVAIagpYlOD7PaSXQV7Y41dTJpotaAj_/exec"; // tempel URL Web App Apps Script (berakhiran /exec)
+const SIGNER = "Iwan Misriyono", JOB = "General Manager HCC";
+// Tempel link YouTube pada url:""
+const PAGES = [
+ {t:"Apa itu ISO 27001",url:"https://youtu.be/XGrM2AiFvn0",d:"Standar internasional untuk membangun, menjalankan, dan memperbaiki Sistem Manajemen Keamanan Informasi (SMKI). Pilarnya: kerahasiaan, integritas, dan ketersediaan."},
+ {t:"93 kontrol keamanan informasi",url:"https://youtu.be/ZKAb4jalOLY",d:"Annex A ISO 27001:2022 memuat 93 kontrol: 37 organisasi, 8 orang, 14 fisik, dan 34 teknologi."},
+ {t:"Contoh penerapan mitigasi risiko",url:"https://youtu.be/gzbh5LSx7Ck",d:"Risiko phishing: pelatihan dan MFA. Laptop hilang: enkripsi disk. Ransomware: backup teruji dan patch rutin. Akses berlebih: review hak akses berkala."},
+ {t:"Apa itu UU PDP",url:"https://youtu.be/jkIwcc36jQw",d:"UU No. 27 Tahun 2022 mengatur hak subjek data, kewajiban pengendali dan prosesor data, serta sanksi administratif dan pidana."},
+ {t:"Apa itu Sistem Manajemen Anti Penyuapan (SMAP)",url:"https://youtu.be/J-zTKEjqObQ",d:"Sistem untuk mencegah, mendeteksi, dan menanggapi penyuapan berdasarkan ISO 37001 (edisi terbaru 2025)."}
+];
+// Format: soal | jawaban BENAR | salah | salah | salah  (urutan pilihan diacak otomatis)
+const Q = `ISO 27001 adalah standar untuk|Sistem Manajemen Keamanan Informasi|Sistem Manajemen Mutu|Sistem Manajemen Lingkungan|Sistem Manajemen Anti Penyuapan
+Tiga pilar keamanan informasi adalah|Kerahasiaan, integritas, ketersediaan|Kecepatan, biaya, mutu|Rencana, anggaran, audit|Jaringan, server, aplikasi
+Jumlah kontrol pada Annex A ISO 27001:2022|93|114|37|27
+Kontrol yang BUKAN tema Annex A 2022|Keuangan|Organisasi|Fisik|Teknologi
+Langkah tepat saat menerima email mencurigakan|Tidak mengeklik tautan dan melapor ke tim keamanan|Membuka lampiran untuk memeriksa|Meneruskan ke semua rekan|Membalas dengan data diri
+Fungsi autentikasi multi faktor (MFA)|Menambah lapisan verifikasi saat login|Mempercepat internet|Menghapus virus|Membuat cadangan data
+Mitigasi utama kehilangan data akibat ransomware|Backup rutin yang diuji pemulihannya|Menambah ukuran layar|Berbagi password tim|Mematikan pembaruan
+Kebijakan meja bersih bertujuan|Mencegah informasi dilihat atau diambil pihak tak berhak|Menghemat listrik|Menghias kantor|Mengurangi jumlah pegawai
+UU Pelindungan Data Pribadi adalah|UU No. 27 Tahun 2022|UU No. 11 Tahun 2008|UU No. 8 Tahun 1999|UU No. 14 Tahun 2008
+Contoh data pribadi bersifat spesifik|Data kesehatan|Nama lengkap|Jenis kelamin|Kewarganegaraan
+Pihak yang menentukan tujuan pemrosesan data|Pengendali data pribadi|Subjek data pribadi|Kurir|Pengunjung situs
+Yang dimaksud subjek data pribadi|Orang perseorangan yang datanya melekat padanya|Server penyimpan data|Perusahaan pembuat aplikasi|Lembaga sertifikasi
+Salah satu hak subjek data pribadi|Meminta perbaikan data yang keliru|Mengubah data orang lain|Mengakses server perusahaan|Menjual data pihak lain
+Jika terjadi kegagalan pelindungan data, pemberitahuan tertulis dilakukan paling lambat|3 x 24 jam|7 hari|14 hari|30 hari
+Mengirim data nasabah ke grup pribadi tanpa dasar yang sah adalah|Pelanggaran pelindungan data|Praktik yang dianjurkan|Bagian dari backup|Hak setiap pegawai
+SMAP mengacu pada standar|ISO 37001|ISO 9001|ISO 14001|ISO 45001
+Tujuan SMAP|Mencegah, mendeteksi, dan menanggapi penyuapan|Meningkatkan penjualan|Mengatur cuti|Mengamankan jaringan
+Vendor menawarkan hadiah saat proses tender. Sikap Anda|Menolak dan melaporkan|Menerima diam-diam|Menerima lalu dibagi ke tim|Meminta dalam bentuk uang
+Saluran untuk melaporkan dugaan penyuapan|Whistleblowing system|Media sosial pribadi|Obrolan kantin|Grup keluarga
+Siapa yang bertanggung jawab menerapkan anti penyuapan|Seluruh insan perusahaan|Hanya direksi|Hanya auditor|Hanya bagian pengadaan`.split("\n").map(l=>l.split("|"));
+// ====================================
+
+const $=s=>document.querySelector(s), S=document.querySelectorAll("section"), seen=new Set();
+let cur=0, user={}, order=[];
+function go(i){S.forEach((s,k)=>s.classList.toggle("on",k==i));document.querySelectorAll("nav span").forEach((n,k)=>n.classList.toggle("on",k==i));if(i!=2)$("#video").innerHTML="";else show(cur);scrollTo(0,0)}
+function show(i){
+ cur=i;seen.add(i);const p=PAGES[i], id=(p.url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)||[])[1];
+ $("#tabs").innerHTML=PAGES.map((_,k)=>`<button class="${k==i?"on":""}" onclick="show(${k})">${k+1}</button>`).join("");
+ $("#vtitle").textContent=`Page ${i+1}: ${p.t}`;$("#vdesc").textContent=p.d;
+ $("#video").innerHTML=id?`<iframe src="https://www.youtube.com/embed/${id}" title="${p.t}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:"<p>Link video belum diisi</p>";
+ $("#vlink").innerHTML=id?`<a href="https://youtu.be/${id}" target="_blank">Video tidak tampil? Buka di YouTube</a>`:`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.t)}" target="_blank">Cari video di YouTube</a>`;
+ $("#prev").disabled=i==0;
+ const last=i==PAGES.length-1, n=$("#next");
+ n.textContent=last?"Lanjut ke post test":"Halaman berikutnya";
+ n.disabled=last&&seen.size<PAGES.length;
+ n.onclick=()=>last?go(3):show(i+1);
+}
+for(let i=1;i<=10;i++)$("[name=region]").add(new Option("Region "+i));
+"Opr,Ops,FRM,PLM,MBS,SBD,INA,CSI,HCC".split(",").forEach(d=>$("[name=divisi]").add(new Option(d)));
+let kiriman;
+async function simpan(){
+ const data=kiriman, st=$("#save"), ulang=$("#resend");
+ ulang.hidden=true;
+ if(!GAS_URL){st.textContent="Nilai belum disimpan: GAS_URL belum diisi.";return}
+ st.textContent="Menyimpan nilai...";
+ try{
+  // Tanpa header tambahan agar tidak terkena preflight CORS
+  const r=await (await fetch(GAS_URL,{method:"POST",body:JSON.stringify(data)})).json();
+  if(!r.ok)throw new Error(r.pesan);
+  if(data===kiriman)st.textContent="Nilai sudah tersimpan.";
+ }catch(err){
+  if(data!==kiriman)return;
+  st.textContent="Nilai gagal disimpan. Periksa koneksi, lalu kirim ulang sebelum menutup halaman.";
+  ulang.hidden=false;
+ }
+}
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function startQuiz(){
+ $("#qs").innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend>${mix([1,2,3,4]).map(j=>`<label><input type="radio" name="q${i}" value="${j}" required> ${q[j]}</label>`).join("")}</fieldset>`).join("");
+ hitung();go(4);
+}
+function hitung(){const n=document.querySelectorAll("#qs input:checked").length;$("#bar").value=n;$("#count").textContent=`${n} dari ${Q.length} soal terjawab`}
+$("#quiz").onchange=hitung;
+$("#bio").onsubmit=e=>{e.preventDefault();user=Object.fromEntries(new FormData(e.target));startQuiz()};
+$("#quiz").onsubmit=e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const benar=Q.filter((_,i)=>f.get("q"+i)=="1").length, nilai=benar*100/Q.length, lulus=nilai>=70;
+ $("#rtitle").textContent=lulus?"Selamat, Anda lulus":"Anda belum lulus";
+ $("#rtext").textContent=`Nilai ${nilai} (${benar} dari ${Q.length} benar).`+(lulus?"":" Pelajari lagi materinya, lalu ulangi.");
+ $("#cert").style.display=lulus?"":"none";$("#print").hidden=!lulus;$("#retry").hidden=lulus;
+ $("#cname").textContent=user.nama;
+ $("#cinfo").textContent=`NPP ${user.npp}, ${user.region}, Divisi ${user.divisi}, ${user.cou}`;
+ $("#cscore").textContent=nilai;
+ $("#cdate").textContent=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+ go(5);
+ kiriman={...user,benar,id:Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+ simpan();
+};
+$("#signer").textContent=SIGNER;$("#job").textContent=JOB;
+["copy","cut","contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{if(!e.target.closest("input"))e.preventDefault()}));
+go(0);
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+// ===== PENGATURAN: ubah di sini =====
+const GAS_URL = "https://script.google.com/macros/s/AKfycbznMUouItYzLhuhzJI2i4KQLW3iOsvZnIAuNVAIagpYlOD7PaSXQV7Y41dTJpotaAj_/exec"; // tempel URL Web App Apps Script (berakhiran /exec)
+const SIGNER = "Nama Penanda Tangan", JOB = "Jabatan Penanda Tangan";
+// Tempel link YouTube pada url:""
+const PAGES = [
+ {t:"Apa itu ISO 27001",url:"",d:"Standar internasional untuk membangun, menjalankan, dan memperbaiki Sistem Manajemen Keamanan Informasi (SMKI). Pilarnya: kerahasiaan, integritas, dan ketersediaan."},
+ {t:"93 kontrol keamanan informasi",url:"",d:"Annex A ISO 27001:2022 memuat 93 kontrol: 37 organisasi, 8 orang, 14 fisik, dan 34 teknologi."},
+ {t:"Contoh penerapan mitigasi risiko",url:"",d:"Risiko phishing: pelatihan dan MFA. Laptop hilang: enkripsi disk. Ransomware: backup teruji dan patch rutin. Akses berlebih: review hak akses berkala."},
+ {t:"Apa itu UU PDP",url:"",d:"UU No. 27 Tahun 2022 mengatur hak subjek data, kewajiban pengendali dan prosesor data, serta sanksi administratif dan pidana."},
+ {t:"Apa itu Sistem Manajemen Anti Penyuapan (SMAP)",url:"",d:"Sistem untuk mencegah, mendeteksi, dan menanggapi penyuapan berdasarkan ISO 37001 (edisi terbaru 2025)."}
+];
+// Format: soal | jawaban BENAR | salah | salah | salah  (urutan pilihan diacak otomatis)
+const Q = `ISO 27001 adalah standar untuk|Sistem Manajemen Keamanan Informasi|Sistem Manajemen Mutu|Sistem Manajemen Lingkungan|Sistem Manajemen Anti Penyuapan
+Tiga pilar keamanan informasi adalah|Kerahasiaan, integritas, ketersediaan|Kecepatan, biaya, mutu|Rencana, anggaran, audit|Jaringan, server, aplikasi
+Jumlah kontrol pada Annex A ISO 27001:2022|93|114|37|27
+Kontrol yang BUKAN tema Annex A 2022|Keuangan|Organisasi|Fisik|Teknologi
+Langkah tepat saat menerima email mencurigakan|Tidak mengeklik tautan dan melapor ke tim keamanan|Membuka lampiran untuk memeriksa|Meneruskan ke semua rekan|Membalas dengan data diri
+Fungsi autentikasi multi faktor (MFA)|Menambah lapisan verifikasi saat login|Mempercepat internet|Menghapus virus|Membuat cadangan data
+Mitigasi utama kehilangan data akibat ransomware|Backup rutin yang diuji pemulihannya|Menambah ukuran layar|Berbagi password tim|Mematikan pembaruan
+Kebijakan meja bersih bertujuan|Mencegah informasi dilihat atau diambil pihak tak berhak|Menghemat listrik|Menghias kantor|Mengurangi jumlah pegawai
+UU Pelindungan Data Pribadi adalah|UU No. 27 Tahun 2022|UU No. 11 Tahun 2008|UU No. 8 Tahun 1999|UU No. 14 Tahun 2008
+Contoh data pribadi bersifat spesifik|Data kesehatan|Nama lengkap|Jenis kelamin|Kewarganegaraan
+Pihak yang menentukan tujuan pemrosesan data|Pengendali data pribadi|Subjek data pribadi|Kurir|Pengunjung situs
+Yang dimaksud subjek data pribadi|Orang perseorangan yang datanya melekat padanya|Server penyimpan data|Perusahaan pembuat aplikasi|Lembaga sertifikasi
+Salah satu hak subjek data pribadi|Meminta perbaikan data yang keliru|Mengubah data orang lain|Mengakses server perusahaan|Menjual data pihak lain
+Jika terjadi kegagalan pelindungan data, pemberitahuan tertulis dilakukan paling lambat|3 x 24 jam|7 hari|14 hari|30 hari
+Mengirim data nasabah ke grup pribadi tanpa dasar yang sah adalah|Pelanggaran pelindungan data|Praktik yang dianjurkan|Bagian dari backup|Hak setiap pegawai
+SMAP mengacu pada standar|ISO 37001|ISO 9001|ISO 14001|ISO 45001
+Tujuan SMAP|Mencegah, mendeteksi, dan menanggapi penyuapan|Meningkatkan penjualan|Mengatur cuti|Mengamankan jaringan
+Vendor menawarkan hadiah saat proses tender. Sikap Anda|Menolak dan melaporkan|Menerima diam-diam|Menerima lalu dibagi ke tim|Meminta dalam bentuk uang
+Saluran untuk melaporkan dugaan penyuapan|Whistleblowing system|Media sosial pribadi|Obrolan kantin|Grup keluarga
+Siapa yang bertanggung jawab menerapkan anti penyuapan|Seluruh insan perusahaan|Hanya direksi|Hanya auditor|Hanya bagian pengadaan`.split("\n").map(l=>l.split("|"));
+// ====================================
+
+const $=s=>document.querySelector(s), S=document.querySelectorAll("section"), seen=new Set();
+let cur=0, user={}, order=[];
+function go(i){S.forEach((s,k)=>s.classList.toggle("on",k==i));document.querySelectorAll("nav span").forEach((n,k)=>n.classList.toggle("on",k==i));if(i!=2)$("#video").innerHTML="";else show(cur);scrollTo(0,0)}
+function show(i){
+ cur=i;seen.add(i);const p=PAGES[i], id=(p.url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/)||[])[1];
+ $("#tabs").innerHTML=PAGES.map((_,k)=>`<button class="${k==i?"on":""}" onclick="show(${k})">${k+1}</button>`).join("");
+ $("#vtitle").textContent=`Page ${i+1}: ${p.t}`;$("#vdesc").textContent=p.d;
+ $("#video").innerHTML=id?`<iframe src="https://www.youtube.com/embed/${id}" title="${p.t}" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`:"<p>Link video belum diisi</p>";
+ $("#vlink").innerHTML=id?`<a href="https://youtu.be/${id}" target="_blank">Video tidak tampil? Buka di YouTube</a>`:`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.t)}" target="_blank">Cari video di YouTube</a>`;
+ $("#prev").disabled=i==0;
+ const last=i==PAGES.length-1, n=$("#next");
+ n.textContent=last?"Lanjut ke post test":"Halaman berikutnya";
+ n.disabled=last&&seen.size<PAGES.length;
+ n.onclick=()=>last?go(3):show(i+1);
+}
+for(let i=1;i<=10;i++)$("[name=region]").add(new Option("Region "+i));
+"Opr,Ops,FRM,PLM,MBS,SBD,INA,CSI,HCC".split(",").forEach(d=>$("[name=divisi]").add(new Option(d)));
+let kiriman;
+async function simpan(){
+ const data=kiriman, st=$("#save"), ulang=$("#resend");
+ ulang.hidden=true;
+ if(!GAS_URL){st.textContent="Nilai belum disimpan: GAS_URL belum diisi.";return}
+ st.textContent="Menyimpan nilai...";
+ try{
+  // Tanpa header tambahan agar tidak terkena preflight CORS
+  const r=await (await fetch(GAS_URL,{method:"POST",body:JSON.stringify(data)})).json();
+  if(!r.ok)throw new Error(r.pesan);
+  if(data===kiriman)st.textContent="Nilai sudah tersimpan.";
+ }catch(err){
+  if(data!==kiriman)return;
+  st.textContent="Nilai gagal disimpan. Periksa koneksi, lalu kirim ulang sebelum menutup halaman.";
+  ulang.hidden=false;
+ }
+}
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+function startQuiz(){
+ $("#qs").innerHTML=Q.map((q,i)=>`<fieldset><legend>${i+1}. ${q[0]}</legend>${mix([1,2,3,4]).map(j=>`<label><input type="radio" name="q${i}" value="${j}" required> ${q[j]}</label>`).join("")}</fieldset>`).join("");
+ go(4);
+}
+$("#bio").onsubmit=e=>{e.preventDefault();user=Object.fromEntries(new FormData(e.target));startQuiz()};
+$("#quiz").onsubmit=e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const benar=Q.filter((_,i)=>f.get("q"+i)=="1").length, nilai=benar*100/Q.length, lulus=nilai>=70;
+ $("#rtitle").textContent=lulus?"Selamat, Anda lulus":"Anda belum lulus";
+ $("#rtext").textContent=`Nilai ${nilai} (${benar} dari ${Q.length} benar).`+(lulus?"":" Pelajari lagi materinya, lalu ulangi.");
+ $("#cert").style.display=lulus?"":"none";$("#print").hidden=!lulus;$("#retry").hidden=lulus;
+ $("#cname").textContent=user.nama;
+ $("#cinfo").textContent=`NPP ${user.npp}, ${user.region}, Divisi ${user.divisi}, ${user.cou}`;
+ $("#cscore").textContent=nilai;
+ $("#cdate").textContent=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+ go(5);
+ kiriman={...user,benar,id:Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+ simpan();
+};
+$("#signer").textContent=SIGNER;$("#job").textContent=JOB;
+["copy","cut","contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{if(!e.target.closest("input"))e.preventDefault()}));
+go(0);
+</script>
+</body>
+</html>
