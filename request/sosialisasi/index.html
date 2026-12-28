@@ -66,14 +66,17 @@ fieldset label{font-weight:400;margin:4px 0;clear:both}
 #ttd{height:6.5cqw}
 #signer{display:inline-block;min-width:24cqw;border-top:1px solid #10294a;padding-top:.4cqw}
 
-/* Segel emas */
+/* Gambar tipis di bawah teks */
 #cert::after{
- content:"★\A LULUS";white-space:pre;position:absolute;left:9cqw;bottom:7.5cqw;
- width:11cqw;height:11cqw;border-radius:50%;display:grid;place-content:center;text-align:center;
- font:700 1.7cqw/1.5 Cinzel,serif;color:#4d3608;
- background:radial-gradient(circle,#fff0b8 0 40%,#d9b154 68%,#8a6415);
- border:.4cqw dashed #fff3c4;outline:.5cqw solid #b8892b;box-shadow:0 .5cqw 1.4cqw #0004;
+ content:"";position:absolute;left:5cqw;bottom:5cqw;
+ width:42cqw;height:42cqw;
+ z-index:0;
+ opacity:.18;
+ background:url("gambar1.png") left bottom/contain no-repeat;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
+#cert .in{z-index:1}   /* teks selalu di atas gambar */
+ 
 @media print{#cert{box-shadow:none}}
 
 /* Tema premium */
